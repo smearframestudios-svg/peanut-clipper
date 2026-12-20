@@ -373,6 +373,14 @@ def make_handler():
                 return self._send(200, app_state())
             if p == "/api/clips":
                 return self._send(200, library.clips(cfg, "pending"))
+            if p == "/api/vedit/list":
+                from .shortedit import listing
+                return self._send(200, listing(cfg))
+            if p == "/api/vedit/info":
+                from .shortedit import info
+                from urllib.parse import parse_qs
+                q = parse_qs(urlparse(self.path).query)
+                return self._send(200, info(cfg, q["job"][0], q["id"][0]))
             if p == "/api/plan":
                 from .upload import plan
                 return self._send(200, plan(cfg))
@@ -450,6 +458,8 @@ def make_handler():
                     except SystemExit:
                         info["stream_ok"] = False
                 return self._send(200, info)
+            if p == "/fonts/title.ttf":       # the Video editor's words preview uses the same font as the saved Short
+                return self._file(Path(__file__).parent / "fonts" / "BarlowCondensed-BlackItalic.ttf")
             if p == "/layout_cut.png":
                 f = DATA / "layout_cut.png"
                 return self._file(f) if f.is_file() else self._send(404, "not found")
@@ -711,6 +721,12 @@ def make_handler():
                 elif kind == "syncfix":
                     args = ["syncfix", body["sid"], "--search"] if body.get("sid") else ["syncfix", body["job"], body["id"]]
                     label = "Converting the stream so it plays smoothly (one time, a few minutes)..."
+                elif kind == "shortedit":
+                    spec = DATA / "shortedit_spec.json"
+                    save_json(spec, {"job": body["job"], "id": body["id"], "parts": body.get("parts") or [],
+                                     "mode": "copy" if body.get("mode") == "copy" else "over"})
+                    args = ["shortedit", str(spec)]
+                    label = "Saving your edit as a new Short..." if body.get("mode") == "copy" else "Saving your edit..."
                 elif kind == "rerender":
                     args = ["rerender", body["job"], body["id"], str(float(body["start"])), str(float(body["end"]))] + \
                         (["--layout", body["layout"]] if body.get("layout") else [])

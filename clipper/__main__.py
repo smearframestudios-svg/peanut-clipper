@@ -8,6 +8,7 @@
 """
 import argparse
 import sys
+from pathlib import Path
 
 from .util import parse_hms, setup_env
 
@@ -72,6 +73,8 @@ def main(argv=None):
     rr.add_argument("--layout")
     rr.add_argument("--framing", help="this Short's own framing as JSON, or none to go back to the layout")
     rr.add_argument("--sections", help="this Short's sections as JSON (else the saved ones)")
+    se2 = sub.add_parser("shortedit", help="(Video editor tab) save edits made to a Short's own file")
+    se2.add_argument("spec", help="JSON file: {job, id, parts, mode}")
     sf = sub.add_parser("syncfix", help="convert a Short's (or a search's) stream to H.264")
     sf.add_argument("job")
     sf.add_argument("id", nargs="?")
@@ -187,6 +190,11 @@ def main(argv=None):
             inbox.run_one(cfg)
         else:
             inbox.run_all(cfg)
+    elif a.cmd == "shortedit":
+        import json as _json
+        from .shortedit import render as _edit
+        sp = _json.loads(Path(a.spec).read_text(encoding="utf-8"))
+        _edit(cfg, sp["job"], sp["id"], sp.get("parts") or [], sp.get("mode") or "over")
     elif a.cmd == "rerender":
         from .library import rerender
         rerender(cfg, a.job, a.id, a.start, a.end, a.layout, a.framing, a.sections)

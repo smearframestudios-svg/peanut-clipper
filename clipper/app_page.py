@@ -6,11 +6,13 @@ PAGE = r"""<!doctype html>
 --acc:#ffc93c;--acc2:#e0a800;--ok:#2fb36d;--no:#e05252;--blue:#4aa3ff}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
 header{display:flex;align-items:center;gap:22px;padding:0 28px;height:64px;border-bottom:1px solid var(--line);background:#0c0d0f;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.2px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none;font-weight:800;font-size:18px;letter-spacing:.2px}
 .brand .dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8b56a,#a8662a);box-shadow:0 0 0 2px #0c0d0f,0 0 0 3px #a8662a55}
-nav{display:flex;gap:4px;height:100%}
+nav{display:flex;gap:4px;height:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
 nav button{background:none;border:0;color:var(--mute);font:inherit;font-weight:600;padding:0 14px;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent;height:100%}
-@media(max-width:1500px){header{gap:12px;padding:0 16px}nav{gap:0}nav button{padding:0 9px;font-size:14px}}
+@media(max-width:1500px){header{gap:12px;padding:0 16px}nav{gap:0}nav button{padding:0 8px;font-size:14px}}
+@media(max-width:1400px){.brand{font-size:16px}header{gap:10px}nav button{padding:0 6px;font-size:13px}}
+@media(max-width:1340px){.brand .bname{display:none}}
 @media(max-width:1250px){nav{overflow-x:auto;scrollbar-width:none}}
 nav button.on{color:var(--text);border-bottom-color:var(--acc)}
 .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--acc);color:#111;font-size:12px;font-weight:800;text-align:center}
@@ -26,6 +28,33 @@ button.pill{cursor:pointer;font:inherit;font-size:12px}button.pill:hover{color:v
 pre.notes{white-space:pre-wrap;background:#0f1012;border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 "Segoe UI",sans-serif;color:#d6d7db;max-height:240px;overflow:auto}
 main{max-width:1180px;margin:0 auto;padding:28px}
 section{display:none}section.on{display:block}
+.ve{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+.ve-list{padding:14px;position:sticky;top:76px;max-height:calc(100vh - 96px);display:flex;flex-direction:column;gap:8px}
+.ve-list .rows{overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}
+.ve-row{display:flex;gap:10px;align-items:center;padding:6px;border-radius:10px;border:1px solid transparent;cursor:pointer;background:none;color:var(--text);font:inherit;text-align:left;width:100%}
+.ve-row:hover{background:var(--panel2)}.ve-row.on{border-color:#4f8cff;background:var(--panel2)}
+.ve-row img{width:44px;height:78px;object-fit:cover;border-radius:6px;background:#000;flex:none}
+.ve-row .t{font-weight:700;font-size:13px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ve-main{padding:16px}.ve-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ve-top h3{margin:0;font-size:17px;flex:1;min-width:0}
+.ve-body{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.ve-stage{position:relative;height:min(62vh,640px);aspect-ratio:9/16;background:#000;border-radius:12px;overflow:hidden;flex:none}
+.ve-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:0 0}
+.ve-box{position:absolute;border:2px solid #ffd34d;box-shadow:0 0 0 9999px rgba(0,0,0,.45);cursor:move;display:none}
+.ve-box i{position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;background:#ffd34d;border-radius:4px;cursor:nwse-resize}
+.ve-box b{position:absolute;left:0;top:0;border-radius:0 0 6px 0!important;font-size:12px;background:#ffd34d;color:#1a1400;padding:2px 7px;border-radius:6px;white-space:nowrap}
+@font-face{font-family:PCTitle;src:url(/fonts/title.ttf)}
+.ve-text{position:absolute;left:9%;right:9%;top:60%;text-align:center;font-family:PCTitle,sans-serif;color:#fff;line-height:1.08;pointer-events:none;display:none;paint-order:stroke fill;-webkit-text-stroke:3px #000}
+.ve-text span{background:rgba(10,10,12,.59);padding:.1em .35em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ve-side{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px}
+.ve-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ve-ctrl .btn{padding:8px 11px;font-size:13px}
+.ve-tl{position:relative;height:54px;background:#0f1012;border:1px solid var(--line);border-radius:10px;display:flex;overflow:hidden;cursor:pointer;user-select:none}
+.ve-tl .pt{position:relative;height:100%;border-right:2px solid #111214;background:#2b3448;color:#cfd6e6;font-size:11px;padding:4px 6px;overflow:hidden;white-space:nowrap;box-sizing:border-box}
+.ve-tl .pt.on{background:#3d5ea8;color:#fff;outline:2px solid #8fb3ff;outline-offset:-2px}
+.ve-tl .ph{position:absolute;top:0;bottom:0;width:2px;background:#ffd34d;pointer-events:none}
+.ve-part{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ve-part input[type=text]{width:100%;padding:9px;box-sizing:border-box}
+.ve-save{display:flex;gap:8px;flex-wrap:wrap}.ve-save .btn{flex:1;min-width:160px}
+@media (max-width:1000px){.ve{grid-template-columns:1fr}.ve-list{position:static;max-height:320px}}
 h2{margin:0 0 4px;font-size:22px}p.sub{margin:0 0 22px;color:var(--mute)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
 .card h3{margin:0 0 12px;font-size:16px}
@@ -216,11 +245,12 @@ select{background:#0f1012;border:1px solid var(--line);color:var(--text);border-
 .mt .made{font-size:12px;color:#9ee6bd}
 </style></head><body>
 <header>
-  <div class="brand"><span class="dot"></span>Peanut Clipper</div>
+  <div class="brand" title="Peanut Clipper"><span class="dot"></span><span class="bname">Peanut Clipper</span></div>
   <nav>
     <button data-t="make" class="on">Make Shorts</button>
     <button data-t="review">Review<span class="badge" id="nPending"></span></button>
     <button data-t="upload">Approved<span class="badge" id="nApproved"></span></button>
+    <button data-t="vedit">Video editor</button>
     <button data-t="comps">Compilations</button>
     <button data-t="cols">Collections</button>
     <button data-t="titles">Title Cards</button>
@@ -347,6 +377,42 @@ select{background:#0f1012;border:1px solid var(--line);color:var(--text);border-
     <button class="btn" id="selAll">Select all</button><button class="btn" id="selNone">Select none</button><button class="btn" id="selOld">Select oldest 50</button>
     <span class="grow"></span><button class="btn" id="selOk">Approve selected</button><button class="btn danger" id="selNo">Reject selected</button></div>
   <div class="grid" id="grid"></div>
+</section>
+
+<section id="vedit">
+  <h2>Video editor</h2><p class="sub">Edit any Short from Review or Approved. This works on the Short itself, even after its stream was deleted. Split it, cut parts out, zoom in on Peanut, add words, then save.</p>
+  <div class="ve">
+    <div class="card ve-list"><input type="text" id="veFind" placeholder="Find a Short by title" style="padding:9px">
+      <select id="veWhich" style="padding:8px"><option value="all">Review and Approved</option><option value="pending">Review only</option><option value="approved">Approved only</option></select>
+      <div class="tiny mute" id="veCount"></div><div class="rows" id="veRows"></div></div>
+    <div class="card ve-main">
+      <div id="veEmpty" class="mute" style="padding:40px 10px;text-align:center">Pick a Short on the left to edit it.</div>
+      <div id="veEd" style="display:none">
+        <div class="ve-top"><h3 id="veTitle"></h3><span class="chip" id="veStatus"></span><button class="btn sm" id="veStream" style="display:none" title="The full stream is still on your PC: move the start or end past the Short's edges, change the layout">Open stream editor</button></div>
+        <div class="ve-body">
+          <div class="ve-stage" id="veStage"><video id="veVid" preload="metadata" playsinline></video><div class="ve-text" id="veText"><span></span></div><div class="ve-box" id="veBox"><b>Close-up</b><i></i></div></div>
+          <div class="ve-side">
+            <div class="ve-ctrl"><button class="btn" id="vePlay">&#9654; Play</button><span class="tiny" id="veTime">0:00.0 / 0:00.0</span></div>
+            <div class="ve-tl" id="veTl"></div>
+            <div class="ve-ctrl">
+              <button class="btn" id="veSplit" title="Split the part under the yellow line (S)">&#9986; Split here</button>
+              <button class="btn" id="veDel" title="Delete the selected part (Delete key)">Delete part</button>
+              <button class="btn" id="veCutA" title="Remove everything before the yellow line">Cut before line</button>
+              <button class="btn" id="veCutB" title="Remove everything after the yellow line">Cut after line</button>
+              <button class="btn" id="veUndo" title="Ctrl+Z">Undo</button>
+              <button class="btn" id="veReset">Start over</button></div>
+            <div class="ve-part" id="vePart">
+              <div class="row" style="gap:8px"><b id="vePartN">Part 1</b><span class="tiny mute" id="vePartLen"></span></div>
+              <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="veZoom"> Close-up on Peanut <span class="tiny mute">(drag the yellow box; drag its corner to resize)</span></label>
+              <div><div class="tiny mute" style="margin-bottom:4px">Words on screen for this part</div><input type="text" id="veWords" maxlength="120" placeholder="Leave empty for none"></div>
+            </div>
+            <div class="ve-save"><button class="btn main" id="veSaveOver">Save over this Short</button><button class="btn" id="veSaveCopy">Save as a copy</button></div>
+            <div class="tiny mute" id="veSaveNote">Saving makes a new video file from your parts. "Save over" replaces this Short (an Approved one keeps its YouTube slot). "Save as a copy" keeps the old one too.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="upload">
@@ -755,7 +821,7 @@ async function api(path,body){
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 function show(t){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
-  if(t==='review')loadClips(); if(t==='comps')loadComps(); if(t==='cols')loadCols(); if(t==='history')loadHistory(); if(t==='titles')loadTitles(); if(t==='settings')loadStorage(); if(t==='upload')loadPlan(); if(t==='settings')fillSettings(); if(t==='layout')initLayout();}
+  if(t==='review')loadClips(); if(t==='comps')loadComps(); if(t==='cols')loadCols(); if(t==='history')loadHistory(); if(t==='titles')loadTitles(); if(t==='settings')loadStorage(); if(t==='upload')loadPlan(); if(t==='settings')fillSettings(); if(t==='layout')initLayout(); if(t==='vedit')veLoadList(); if(t!=='vedit'&&typeof veStop==='function'&&VE)veStop();}
 
 // ---------- state polling ----------
 let down=0, quitting=false, reloadWhenBack=false;
@@ -794,6 +860,7 @@ function drawJob(j){
     if(j.kind==='compadd'){addingNow={};loadComps();if(j.ok)toast('<b>'+esc(j.label)+'</b>')}
     if(j.kind==='coladd'){colAdding={};edAdding={};loadCols();loadComps().then(()=>{if($('edShorts').style.display!=='none')edShortsOpen()});if(j.ok)toast('<b>'+esc(j.label)+'</b>')}
     if(j.kind==='roto')cutFinished(j);
+    if(j.kind==='shortedit')veSaved(j.ok);
     if(j.kind==='layoutcut'&&j.ok){const im=$('lyCutImg');im.src='/layout_cut.png?t='+Date.now();im.style.display='block'}
     if(j.kind==='compaddfile'){loadComps();if(j.ok)toast('<b>'+esc(j.label)+'</b>')}
     if(j.ok&&j.kind==='compexport'){loadComps();loadCols();const f=S.settings.export_folder||S.default_export;
@@ -1586,6 +1653,102 @@ async function addToComp(m){if(!KW.source_available){toast('The stream for this 
   try{const r=await api('/api/run',{kind:'compadd',comp:cmpCur,sid:KW.sid,idx:m.i});lastJobKey='running';if(r.queued)toast('<b>In line:</b> added when the current job finishes.');poll()}
   catch(e){delete addingNow[KW.sid+':'+m.i];markAdded()}}
 
+// ---------- video editor tab (edits a Short's own file; shortedit.py renders it) ----------
+let VE=null,VEL=[],veSaving=null;
+const veFmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),x=t-m*60;return m+':'+(x<10?'0':'')+x.toFixed(1)};
+async function veLoadList(){try{VEL=await api('/api/vedit/list')}catch(e){VEL=[]}veDrawList()}
+function veDrawList(){const q=$('veFind').value.trim().toLowerCase(),w=$('veWhich').value;
+  const rows=VEL.filter(c=>(w==='all'||c.status===w)&&(!q||c.title.toLowerCase().includes(q)));
+  $('veCount').textContent=`${rows.length} Short${rows.length===1?'':'s'}`;
+  $('veRows').innerHTML=rows.map(c=>`<button class="ve-row${VE&&VE.job===c.job&&VE.id===c.id?' on':''}" data-k="${esc(c.job)}|${esc(c.id)}"><img src="${esc(c.poster)}" loading="lazy" alt=""><div style="min-width:0"><div class="t">${esc(c.title)}</div>
+    <div class="chips" style="margin-top:4px"><span class="chip">${c.status==='approved'?'Approved':'Review'}</span><span class="chip">${c.length}s</span>${c.copy?'<span class="chip">copy</span>':c.edited?'<span class="chip">edited</span>':''}</div></div></button>`).join('')||'<div class="tiny mute">No Shorts here.</div>';
+  $('veRows').querySelectorAll('.ve-row').forEach(b=>b.onclick=()=>{const[j,i]=b.dataset.k.split('|');veOpen(j,i)})}
+$('veFind').oninput=veDrawList;$('veWhich').onchange=veDrawList;
+function veDirty(){return VE&&JSON.stringify(VE.parts)!==JSON.stringify(VE.orig)}
+async function veOpen(job,id){if(VE&&!(VE.job===job&&VE.id===id)&&veDirty()&&!confirm('Leave this Short? Your edits to it are not saved.'))return;
+  const info=await api(`/api/vedit/info?job=${encodeURIComponent(job)}&id=${encodeURIComponent(id)}`);
+  if(!info.ok){toast(esc(info.error||'Could not open that Short.'));return}
+  veStop();const d=info.duration;
+  VE={job,id,info,parts:[{a:0,b:d,zoom:null,text:''}],sel:0,hist:[],cur:0,box:info.box};VE.orig=JSON.parse(JSON.stringify(VE.parts));
+  $('veEmpty').style.display='none';$('veEd').style.display='';$('veTitle').textContent=info.title;
+  $('veStatus').textContent=info.status==='approved'?'Approved':'Review';$('veStream').style.display=info.stream?'':'none';
+  const v=$('veVid');v.pause();v.poster=info.poster;v.src=info.file;v.currentTime=0;
+  veDrawList();veDraw()}
+function veMap(){let t=0;return VE.parts.map((p,i)=>{const r={p,i,start:t,len:p.b-p.a};t+=r.len;return r})}
+function veTotal(){return VE.parts.reduce((a,p)=>a+p.b-p.a,0)}
+function veNow(){const v=$('veVid'),p=VE.parts[VE.cur]||VE.parts[0];const mp=veMap()[VE.cur]||{start:0};return mp.start+Math.min(Math.max(v.currentTime-p.a,0),p.b-p.a)}
+function veSeekT(T){const mp=veMap();let r=mp[mp.length-1];for(const x of mp)if(T<x.start+x.len-0.001){r=x;break}
+  VE.cur=r.i;$('veVid').currentTime=r.p.a+Math.max(0,Math.min(T-r.start,r.len-0.02));veLook()}
+function vePush(){VE.hist.push(JSON.stringify(VE.parts));if(VE.hist.length>40)VE.hist.shift()}
+function veLook(){if(!VE)return;const v=$('veVid'),p=VE.parts[VE.cur]||{},stage=$('veStage'),box=$('veBox');
+  const z=p.zoom;
+  if(z&&!v.paused){const k=1/z.s;v.style.transform=`scale(${k}) translate(${-z.x*100}%,${-z.y*100}%)`;box.style.display='none'}
+  else{v.style.transform='';const sp=VE.parts[VE.sel];
+    if(sp&&sp.zoom&&VE.sel===VE.cur){box.style.display='block';box.style.left=sp.zoom.x*100+'%';box.style.top=sp.zoom.y*100+'%';box.style.width=sp.zoom.s*100+'%';box.style.height=sp.zoom.s*100+'%'}else box.style.display='none'}
+  const tx=$('veText');if(p.text){tx.style.display='block';tx.style.fontSize=(stage.clientWidth*0.085)+'px';tx.firstChild.textContent=p.text}else tx.style.display='none';
+  const T=veNow(),tot=veTotal();$('veTime').textContent=`${veFmt(T)} / ${veFmt(tot)}`;
+  let ph=$('veTl').querySelector('.ph');if(ph)ph.style.left=(tot?T/tot*100:0)+'%'}
+function veDraw(){if(!VE)return;const tot=veTotal(),tl=$('veTl');
+  tl.innerHTML=veMap().map(r=>`<div class="pt${r.i===VE.sel?' on':''}" data-i="${r.i}" style="width:${r.len/tot*100}%" title="Part ${r.i+1}: ${r.len.toFixed(1)}s${r.p.zoom?' - close-up':''}${r.p.text?' - words':''}">${r.i+1}${r.p.zoom?' &#128269;':''}${r.p.text?' T':''}</div>`).join('')+'<div class="ph"></div>';
+  const p=VE.parts[VE.sel];$('vePartN').textContent=`Part ${VE.sel+1} of ${VE.parts.length}`;$('vePartLen').textContent=`${(p.b-p.a).toFixed(1)}s (from ${veFmt(p.a)} to ${veFmt(p.b)} of the Short)`;
+  $('veZoom').checked=!!p.zoom;$('veWords').value=p.text||'';
+  $('veUndo').disabled=!VE.hist.length;$('veDel').disabled=VE.parts.length<2;
+  const busy=!!veSaving;$('veSaveOver').disabled=busy;$('veSaveCopy').disabled=busy;veLook()}
+$('veTl').onmousedown=e=>{if(!VE)return;const tl=$('veTl'),go=ev=>{const r=tl.getBoundingClientRect();const T=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*veTotal();veSeekT(T);VE.sel=VE.cur;veDraw()};
+  go(e);const mv=ev=>go(ev),up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up)};addEventListener('mousemove',mv);addEventListener('mouseup',up)};
+function veTick(){if(!VE||$('veVid').paused)return;const v=$('veVid'),p=VE.parts[VE.cur];
+  if(p&&v.currentTime>=p.b-0.04){if(VE.cur<VE.parts.length-1){VE.cur++;v.currentTime=VE.parts[VE.cur].a}else{v.pause();VE.cur=VE.parts.length-1;v.currentTime=p.b-0.02;$('vePlay').innerHTML='&#9654; Play'}}
+  veLook();requestAnimationFrame(veTick)}
+function veStop(){const v=$('veVid');v.pause();$('vePlay').innerHTML='&#9654; Play';if(VE)veLook()}
+$('vePlay').onclick=()=>{if(!VE)return;const v=$('veVid');if(!v.paused){veStop();return}
+  if(veNow()>=veTotal()-0.05)veSeekT(0);const p=VE.parts[VE.cur];if(v.currentTime<p.a||v.currentTime>=p.b)v.currentTime=p.a;
+  v.play().then(()=>{$('vePlay').innerHTML='&#10074;&#10074; Pause';requestAnimationFrame(veTick)}).catch(()=>{})};
+$('veVid').onpause=()=>{$('vePlay').innerHTML='&#9654; Play';if(VE){VE.sel=VE.cur;veDraw()}};
+function veSplit(){if(!VE)return;veStop();const v=$('veVid'),i=VE.cur,p=VE.parts[i],t=v.currentTime;
+  if(t-p.a<0.2||p.b-t<0.2){toast('Move the yellow line into the middle of a part first (not right at its edge).');return}
+  vePush();VE.parts.splice(i,1,{...p,b:t},{...p,a:t,zoom:p.zoom?{...p.zoom}:null});VE.cur=VE.sel=i+1;veDraw()}
+$('veSplit').onclick=veSplit;
+function veDelete(){if(!VE)return;if(VE.parts.length<2){toast('This is the only part left. Use Start over to bring the whole Short back.');return}
+  veStop();vePush();VE.parts.splice(VE.sel,1);VE.sel=Math.min(VE.sel,VE.parts.length-1);VE.cur=VE.sel;$('veVid').currentTime=VE.parts[VE.cur].a;veDraw()}
+$('veDel').onclick=veDelete;
+$('veCutA').onclick=()=>{if(!VE)return;veStop();const i=VE.cur,t=$('veVid').currentTime;if(i===0&&t-VE.parts[0].a<0.1)return;
+  vePush();VE.parts=VE.parts.slice(i);VE.parts[0]={...VE.parts[0],a:Math.min(t,VE.parts[0].b-0.2)};VE.cur=VE.sel=0;$('veVid').currentTime=VE.parts[0].a;veDraw()};
+$('veCutB').onclick=()=>{if(!VE)return;veStop();const i=VE.cur,t=$('veVid').currentTime,n=VE.parts.length;if(i===n-1&&VE.parts[i].b-t<0.1)return;
+  vePush();VE.parts=VE.parts.slice(0,i+1);VE.parts[i]={...VE.parts[i],b:Math.max(t,VE.parts[i].a+0.2)};VE.cur=VE.sel=i;veDraw()};
+function veUndo(){if(!VE||!VE.hist.length)return;veStop();VE.parts=JSON.parse(VE.hist.pop());VE.sel=Math.min(VE.sel,VE.parts.length-1);VE.cur=VE.sel;$('veVid').currentTime=VE.parts[VE.cur].a;veDraw()}
+$('veUndo').onclick=veUndo;
+$('veReset').onclick=()=>{if(!VE||!veDirty())return;if(!confirm('Undo every change and start from the Short as it is?'))return;veStop();vePush();VE.parts=JSON.parse(JSON.stringify(VE.orig));VE.sel=VE.cur=0;$('veVid').currentTime=0;veDraw()};
+$('veZoom').onchange=e=>{if(!VE)return;vePush();const p=VE.parts[VE.sel];p.zoom=e.target.checked?{...(VE.lastBox||VE.box)}:null;VE.cur=VE.sel;$('veVid').currentTime=Math.max($('veVid').currentTime,p.a);if($('veVid').currentTime>=p.b)$('veVid').currentTime=p.a;veDraw()};
+$('veWords').onfocus=()=>{if(VE)VE.wordsBefore=JSON.stringify(VE.parts)};
+$('veWords').oninput=e=>{if(!VE)return;const p=VE.parts[VE.sel];if(VE.wordsBefore){VE.hist.push(VE.wordsBefore);VE.wordsBefore=null}p.text=e.target.value;VE.cur=VE.sel;veDraw()};
+$('veBox').onmousedown=e=>{if(!VE)return;e.preventDefault();const p=VE.parts[VE.sel];if(!p||!p.zoom)return;vePush();
+  const st=$('veStage').getBoundingClientRect(),z0={...p.zoom},x0=e.clientX,y0=e.clientY,rs=e.target.tagName==='I';
+  const mv=ev=>{const dx=(ev.clientX-x0)/st.width,dy=(ev.clientY-y0)/st.height,z=p.zoom;
+    if(rs){const s=Math.max(0.15,Math.min(1,z0.s+Math.max(dx,dy)));z.s=s;z.x=Math.min(z0.x,1-s);z.y=Math.min(z0.y,1-s)}
+    else{z.x=Math.max(0,Math.min(1-z.s,z0.x+dx));z.y=Math.max(0,Math.min(1-z.s,z0.y+dy))}
+    for(const k of['x','y','s'])z[k]=Math.round(z[k]*10000)/10000;VE.lastBox={...z};veLook()};
+  const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);veDraw()};addEventListener('mousemove',mv);addEventListener('mouseup',up)};
+addEventListener('keydown',e=>{if(!VE||!$('vedit').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key===' '){e.preventDefault();$('vePlay').click()}else if(e.key==='s'||e.key==='S')veSplit();else if(e.key==='Delete')veDelete();else if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();veUndo()}});
+$('veStream').onclick=async()=>{if(!VE)return;if(veDirty()&&!confirm('The stream editor starts from the Short as it is now. Your edits here are not saved yet. Open it anyway?'))return;
+  veStop();const c=VEL.find(x=>x.job===VE.job&&x.id===VE.id)||{job:VE.job,id:VE.id,title:VE.info.title};openEditor(c)};
+async function veSave(mode){if(!VE||veSaving)return;veStop();
+  if(mode==='over'&&!veDirty()){toast('Nothing changed yet.');return}
+  if(mode==='over'&&!confirm(VE.info.stream?'Save over this Short? The old version is replaced.':'Save over this Short? The old version is replaced, and its stream is already deleted, so this can\'t be undone.'))return;
+  veSaving={job:VE.job,id:VE.id,mode};veDraw();
+  try{const r=await api('/api/run',{kind:'shortedit',job:VE.job,id:VE.id,mode,parts:VE.parts});lastJobKey='running';
+    toast(r.queued?'<b>In line:</b> saves when the current job finishes.':'Saving your edit...');poll()}
+  catch(e){veSaving=null;veDraw()}}
+$('veSaveOver').onclick=()=>veSave('over');$('veSaveCopy').onclick=()=>veSave('copy');
+async function veSaved(ok){const was=veSaving;veSaving=null;if(!was){veLoadList();return}
+  if(!ok){if(VE)veDraw();return}
+  toast(was.mode==='copy'?'<b>Saved as a new Short.</b> It sits next to the old one.':'<b>Short saved.</b>');
+  await veLoadList();if(typeof loadClips==='function'&&$('review').classList.contains('on'))loadClips();
+  let id=was.id;if(was.mode==='copy'){const re=new RegExp('^'+was.id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'e(\\d+)$');
+    const c=VEL.filter(x=>x.job===was.job&&re.test(x.id)).sort((a,b)=>+b.id.match(re)[1]- +a.id.match(re)[1])[0];if(c)id=c.id}
+  if(VE)VE.orig=VE.parts;await veOpen(was.job,id)}
+function veGo(c){show('vedit');veOpen(c.job,c.id)}
+
 // ---------- review ----------
 // Review > pick many: SEL holds "job|id" keys; REV = cards in page order
 let SEL=new Set(),REV=[],selLast=-1;
@@ -1640,7 +1803,8 @@ async function loadPlan(){
   $('ytState').textContent=S.youtube.token?'YouTube connected':(S.youtube.secret?'Google will ask you to sign in on first upload':'');
   const plan=await api('/api/plan');const box=$('plan');
   box.innerHTML=plan.length?plan.map(p=>`<div class="it"><img src="${p.poster}"><div><b>${esc(p.title)}</b><div class="tiny mute">${p.length}s &middot; YouTube slot: ${esc(p.when)}</div>${streamLine(p)}</div>
-    <span style="margin-left:auto"></span><button class="btn" data-ex="${p.job}|${p.id}">Export for Premiere</button></div>`).join(''):'<div class="mute">No approved Shorts yet.</div>';
+    <span style="margin-left:auto"></span><button class="btn" data-ve="${esc(p.job)}|${esc(p.id)}">&#9986; Edit</button><button class="btn" data-ex="${p.job}|${p.id}">Export for Premiere</button></div>`).join(''):'<div class="mute">No approved Shorts yet.</div>';
+  box.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{const[job,id]=b.dataset.ve.split('|');veGo({job,id})});
   box.querySelectorAll('[data-ex]').forEach(b=>b.onclick=async()=>{const[job,id]=b.dataset.ex.split('|');const r=await api('/api/run',{kind:'export',job,id});lastJobKey='running';toast(r.queued?'<b>In line:</b> exports when the current job finishes.':'Exporting for Premiere...');poll()});
   $('expFolder').textContent=S.settings.export_folder||S.default_export;
   const busy=S.job&&S.job.running;
@@ -1787,7 +1951,7 @@ let E=null, edSaving=false, tlDrag=null, pendingEdit=null;
 const fmt=t=>{t=Math.max(0,t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=(t%60).toFixed(1);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(4,'0')};
 async function openEditor(c){
   const info=await api(`/api/clip_info?job=${encodeURIComponent(c.job)}&id=${encodeURIComponent(c.id)}`);
-  if(!info.available){toast('The full stream for this Short was already deleted, so it can\'t be re-cut. (Settings &rarr; Auto-delete controls how long streams are kept.)');return}
+  if(!info.available){veGo(c);toast('This Short\'s stream was already deleted, so it opened in the <b>Video editor</b>, which edits the Short itself.');return}
   if(info.needs_sync){pendingEdit=c;await api('/api/run',{kind:'syncfix',job:c.job,id:c.id});lastJobKey='running';
     toast('<b>Getting the editor ready:</b> converting a few minutes around this Short (change how many in Settings). The editor opens by itself.');poll();return}
   // off = where the editor's video starts in the stream (only part of an AV1 stream is converted); E.* times are video times

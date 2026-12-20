@@ -1,5 +1,16 @@
 # What's new
 
+## 1.22.0
+- New Video editor tab: edit any Short from Review or Approved, even after its stream was deleted. It works on the Short itself.
+- Split a Short into parts, delete parts, or cut everything before or after the yellow line. Undo goes back up to 40 steps, and Start over brings the whole Short back.
+- Close-up on Peanut: tick it on a part and drag the yellow box (drag its corner to make it bigger or smaller). That part zooms in when you play it and when you save.
+- Words on screen: type words for a part and they show on it in the title-card font.
+- Save over this Short replaces it (an Approved Short keeps its YouTube slot). Save as a copy keeps the old one and puts the new one next to it, marked "copy".
+- Shortcuts: Space plays or pauses, S splits, Delete removes a part, Ctrl+Z undoes.
+- The Edit button on a Review Short now opens the Video editor when its stream was already deleted (before, nothing opened). If the stream is still on your PC, Edit opens the stream editor like before, and the Video editor has an Open stream editor button too.
+- Approved Shorts now have an Edit button.
+- The tab bar fits on smaller screens again (the app name hides when there isn't room).
+
 ## 1.21.0
 - Pick many Shorts at once on the Review tab: tick the box in the top-left corner of a Short. Shift-click a second box to pick every Short in between.
 - A bar at the top shows how many you picked, with Select all, Select none and Select oldest 50.
