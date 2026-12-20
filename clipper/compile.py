@@ -41,9 +41,16 @@ def _safe(name):
 SHAPES = ("vertical", "horizontal")
 
 
+def tall(c):
+    """A Short project (Video editor tab): a 9:16 timeline, each part a 1080x1920 file."""
+    return c.get("kind") == "vproject"
+
+
 def _src(c, m):
     """(file, in, out, file length, width, height) of one clip for this compilation/collection's shape.
     Collections keep both the finished vertical Short (vfile) and the horizontal moment with handles (file)."""
+    if tall(c):
+        return m["file"], m["a"], m["b"], m["dur"], 1080, 1920
     if c.get("kind") == "collection" and (c.get("shape", "vertical") == "vertical" or not m.get("file")):
         w, h = (1080, 1920) if c.get("shape", "vertical") == "vertical" else (1920, 1080)
         return m["vfile"], 0.0, m["vdur"], m["vdur"], w, h
@@ -56,7 +63,8 @@ def _length(c):
 
 def _summary(c):
     return {"id": c["id"], "name": c["name"], "count": len(c["moments"]), "length": round(_length(c), 1),
-            "goal": c.get("goal", 480), "created": c.get("created", ""), "kind": c.get("kind", "compilation")}
+            "goal": c.get("goal", 480), "created": c.get("created", ""), "kind": c.get("kind", "compilation"),
+            "origin": c.get("origin")}
 
 
 def all_comps(kind="compilation"):
@@ -93,18 +101,31 @@ def info(cid):
 def _view(c):
     """What the page gets back: the compilation + its length, how many Undo steps, and whether + Add can work."""
     src = c.get("source_file")
-    return dict(c, length=round(_length(c), 1), undo=len(load_json(_hist_path(c["id"]), []) or []),
-                source_ok=bool(src and Path(src).is_file()))
+    out = dict(c, length=round(_length(c), 1), undo=len(load_json(_hist_path(c["id"]), []) or []),
+               source_ok=bool(src and Path(src).is_file()))
+    if tall(c):
+        out["boxes"] = tall_boxes()
+        org = _origin(c)
+        out["origin_ok"] = org is not None
+        if org:
+            clip = org[2]
+            out["origin_title"] = clip.get("title", "")
+            out["origin_status"] = clip.get("status")
+            out["origin_stream"] = bool(clip.get("source_file")) and Path(clip.get("source_file") or "").is_file()
+    return out
 
 
 def new(name, goal=480, kind="compilation"):
     cid = dt.datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
-    kind = "collection" if kind == "collection" else "compilation"
+    kind = kind if kind in ("collection", "vproject") else "compilation"
     c = {"id": cid, "name": (name or "").strip()[:60] or f"New {kind}", "goal": int(goal or 480),
          "transition": "cut", "numbers": False, "created": dt.datetime.now().isoformat(timespec="seconds"),
          "kind": kind, "moments": []}
-    if kind == "collection":
+    if kind in ("collection", "vproject"):
         c["shape"] = "vertical"
+    if kind == "vproject":
+        c["name"] = (name or "").strip()[:60] or "New Short"
+        c["goal"] = 60
     _path(cid).parent.mkdir(parents=True, exist_ok=True)
     save_json(_path(cid), c)
     return c
@@ -352,7 +373,11 @@ def add_short(cfg, cid, job, clip_id, after=None):
     mid = uuid.uuid4().hex[:8]
     progress(10, "Copying the Short")
     vname = f"v_{mid}.mp4"
-    shutil.copy2(short, f.parent / vname)
+    if tall(c):
+        vname = f"m_{mid}.mp4"
+        _tall_copy(cfg, short, f.parent / vname)
+    else:
+        shutil.copy2(short, f.parent / vname)
     vdur = probe(f.parent / vname)[0]
     poster = f"m_{mid}.jpg"
     if clip.get("poster") and (jf.parent / clip["poster"]).is_file():
@@ -366,8 +391,10 @@ def add_short(cfg, cid, job, clip_id, after=None):
     info = stream_info(data, clip)
     m.update(stream_date=info["stream_date"], stream_t=info["stream_start"], stream_title=info["stream_title"],
              stream_link=info["stream_link"])
+    if tall(c):                             # a Short project: the Short itself is the part
+        m.update(file=vname, vfile="", a=0.0, b=round(vdur, 2), dur=round(vdur, 2))
     src = Path(clip.get("source_file") or "")
-    if src.is_file():                       # the horizontal moment, for 16:9 montages / Premiere handles
+    if src.is_file() and not tall(c):       # the horizontal moment, for 16:9 montages / Premiere handles
         progress(40, "Copying the horizontal moment")
         dur, _, _ = probe(src)
         s, e = float(clip["src_start"]), float(clip["src_end"])
@@ -379,7 +406,7 @@ def add_short(cfg, cid, job, clip_id, after=None):
         if subprocess.run(cmd, cwd=f.parent).returncode == 0:
             fd = probe(f.parent / name)[0]
             m.update(file=name, a=round(s - ca, 2), b=round(min(fd, e - ca), 2), dur=round(fd, 2))
-    if c.get("kind", "compilation") != "collection" and not m["file"]:
+    if c.get("kind", "compilation") == "compilation" and not m["file"]:
         # the stream is gone: a 16:9 version of the vertical Short with blurred sides, so the editor treats it
         # like any other part
         progress(60, "Making a wide version of the Short")
@@ -410,6 +437,69 @@ def _blur_wide(cfg, src, out):
                    ["-movflags", "+faststart", str(out)], check=True)
 
 
+def _fit_filter(W, H, src="0:v"):
+    """Any picture -> exactly WxH: fitted in the middle, with a blurred, darkened copy of itself filling the rest."""
+    return (f"[{src}]split[x][y];[x]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=22:2,"
+            f"eq=brightness=-0.15[bg];[y]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1")
+
+
+def _tall_copy(cfg, src, out):
+    """A clip for a Short project: 1080x1920 60 fps (a finished Short goes in as it is; wide clips get blurred
+    top and bottom)."""
+    dur, w, h = probe(src)
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,r_frame_rate,pix_fmt",
+                        "-of", "json", str(src)], capture_output=True, text=True)
+    st = json.loads(r.stdout or "{}").get("streams", [])
+    v = next((x for x in st if x.get("codec_type") == "video"), {})
+    try:
+        n, d = (v.get("r_frame_rate") or "0/1").split("/")
+        fps = float(n) / float(d)
+    except (ValueError, ZeroDivisionError):
+        fps = 0
+    if (w, h) == (1080, 1920) and abs(fps - FPS) < 0.5 and v.get("codec_name") == "h264" and \
+            v.get("pix_fmt") == "yuv420p" and any(x.get("codec_type") == "audio" for x in st):
+        shutil.copy2(src, out)              # a finished Short is already right: no re-encode, opens instantly
+        return
+    vf = "[0:v]scale=1080:1920,setsar=1" if abs(w / h - 9 / 16) < 0.02 else _fit_filter(1080, 1920)
+    has_audio = bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                                     "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip())
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src)]
+    if not has_audio:
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+    subprocess.run(cmd + ["-filter_complex", vf + f",fps={FPS},format=yuv420p[v]", "-map", "[v]",
+                          "-map", "0:a:0" if has_audio else "1:a:0"] + (["-shortest"] if not has_audio else []) +
+                   ["-af", "aresample=async=1"] + _enc(cfg) + ["-pix_fmt", "yuv420p", "-fps_mode", "cfr"] + AUDIO +
+                   ["-movflags", "+faststart", str(out)], check=True)
+
+
+def tall_boxes():
+    """Close-up and Gameplay zoom boxes inside a finished 9:16 Short ({x, y, s}: top-left + size, same shape as the
+    Short), from where the default layout puts Peanut and the game."""
+    from .shortedit import default_box
+    from .util import load_layouts
+    cam = default_box(None)
+    src = load_layouts()
+    lay = next((l for l in src.get("layouts", []) if l.get("id") == src.get("default")), None) or {}
+    game = {"x": 0.0, "y": 0.0, "s": 1.0}
+    if lay.get("mode") == "stack" and lay.get("top_height"):
+        top = float(lay["top_height"]) / 1920
+        s = max(0.3, min(1.0, 1 - top))
+        game = {"x": round((1 - s) / 2, 4), "y": round(1 - s, 4), "s": round(s, 4)}
+    return {"cam": cam, "game": game}
+
+
+def _tall_zoom(zoom, W=1080, H=1920):
+    if zoom not in ("cam", "game"):
+        return ""
+    z = tall_boxes()[zoom]
+    if z["s"] >= 0.999:
+        return ""
+    ev = lambda v: int(v) // 2 * 2  # noqa: E731
+    cw, ch = ev(z["s"] * W), ev(z["s"] * H)
+    return f",crop={cw}:{ch}:{min(ev(z['x'] * W), W - cw)}:{min(ev(z['y'] * H), H - ch)},scale={W}:{H}:flags=lanczos,setsar=1"
+
+
 def add_file(cfg, cid, path, after=None):
     """+ Add > Clip from your PC: the whole clip goes in as one part (1920x1080 60 fps; tall clips get blurred
     sides). The uploaded copy is deleted afterwards - the part keeps its own file."""
@@ -425,7 +515,15 @@ def add_file(cfg, cid, path, after=None):
         if dur < 0.5:
             raise SystemExit("[!] That clip is too short.")
         progress(15, f"Copying {path.name} in")
-        if h > w or abs(w / h - 16 / 9) > 0.15:
+        if tall(get(cid)):
+            mid = uuid.uuid4().hex[:8]
+            name, poster = f"m_{mid}.mp4", f"m_{mid}.jpg"
+            _tall_copy(cfg, path, folder / name)
+            fdur = probe(folder / name)[0]
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{min(1, fdur / 2):.2f}", "-i", name, "-frames:v", "1",
+                            "-vf", "scale=320:-2", poster], check=True, cwd=folder)
+            a, b = 0.0, fdur
+        elif h > w or abs(w / h - 16 / 9) > 0.15:
             mid = uuid.uuid4().hex[:8]
             name, poster = f"m_{mid}.mp4", f"m_{mid}.jpg"
             _blur_wide(cfg, path, folder / name)
@@ -573,15 +671,16 @@ def _text_png(text, path, W=1920, H=1080):
     img.save(path)
 
 
-def _norm_piece(cfg, src, out, a=None, b=None):
-    """Intro / outro clip -> 1920x1080 60 fps piece (silent audio added when the clip has none)."""
+def _norm_piece(cfg, src, out, a=None, b=None, W=1920, H=1080):
+    """Intro / outro clip -> WxH 60 fps piece (silent audio added when the clip has none)."""
     has_audio = bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                                      "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip())
     cmd = ["ffmpeg", "-v", "error", "-y"] + (["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}"] if a is not None else []) + \
         ["-i", str(src)]
     if not has_audio:
         cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
-    cmd += ["-map", "0:v:0", "-map", "0:a:0" if has_audio else "1:a:0", "-vf", NORM, "-r", str(FPS)] + \
+    vf = NORM if (W, H) == (1920, 1080) else _fit_filter(W, H).replace("[0:v]", "", 1) + f",fps={FPS},format=yuv420p"
+    cmd += ["-map", "0:v:0", "-map", "0:a:0" if has_audio else "1:a:0", "-vf", vf, "-r", str(FPS)] + \
         (["-shortest"] if not has_audio else []) + _enc(cfg) + ["-pix_fmt", "yuv420p", "-fps_mode", "cfr"] + AUDIO + [str(out)]
     subprocess.run(cmd, check=True)
     return out
@@ -621,16 +720,21 @@ def _hhmmss(t):
     return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
 
 
-def export_video(cfg, cid):
-    """One 16:9 video: intro, every moment in order (its own zoom, text and transition into the next), outro,
-    and the music bed under it all. Writes a chapters .txt next to it for the YouTube description."""
+def export_video(cfg, cid, out=None):
+    """One video (16:9, or 9:16 for a Short project): intro, every moment in order (its own zoom, text and
+    transition into the next), outro, and the music bed under it all. Writes a chapters .txt next to a 16:9 one
+    for the YouTube description. out: where to write it (else the export folder)."""
     c = get(cid)
     ms = c["moments"]
     if not ms:
         raise SystemExit("[!] There's nothing in it yet.")
-    folder = _export_folder(cfg)
-    stamp = dt.datetime.now().strftime("%Y-%m-%d")
-    out = _unique(folder / f"{stamp} - {_safe(c['name'])}.mp4")
+    to_folder = out is None
+    if out is None:
+        folder = _export_folder(cfg)
+        stamp = dt.datetime.now().strftime("%Y-%m-%d")
+        out = _unique(folder / f"{stamp} - {_safe(c['name'])}.mp4")
+    out = Path(out)
+    OW, OH = (1080, 1920) if tall(c) else (1920, 1080)
     tmp = _path(cid).parent / "_export"
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir()
@@ -641,7 +745,7 @@ def export_video(cfg, cid):
         intro_len = 0.0
         if intro and intro.is_file():
             progress(1, "Preparing the intro")
-            pieces.append(_norm_piece(cfg, intro, tmp / "intro.mp4"))
+            pieces.append(_norm_piece(cfg, intro, tmp / "intro.mp4", W=OW, H=OH))
             intro_len = probe(pieces[-1])[0]
             joins.append("cut")
         n = len(ms)
@@ -652,11 +756,11 @@ def export_video(cfg, cid):
             cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(src)]
             _, sw, sh = probe(src)
             if (sw, sh) == (W, H):
-                vf = "[0:v]setpts=PTS-STARTPTS" + (_zoom_filter(c, m.get("zoom")) if (W, H) == (1920, 1080) else "")
-            else:                                  # a vertical Short in a 16:9 montage: blurred sides
-                vf = (f"[0:v]setpts=PTS-STARTPTS,split[x][y];[x]scale={W}:{H}:force_original_aspect_ratio=increase,"
-                      f"crop={W}:{H},boxblur=22:2,eq=brightness=-0.15[bg];[y]scale=-2:{H}[fg];"
-                      f"[bg][fg]overlay=(W-w)/2:0,setsar=1")
+                zf = _tall_zoom(m.get("zoom"), W, H) if tall(c) else \
+                    (_zoom_filter(c, m.get("zoom")) if (W, H) == (1920, 1080) else "")
+                vf = "[0:v]setpts=PTS-STARTPTS" + zf
+            else:                                  # e.g. a vertical Short in a 16:9 montage: blurred sides
+                vf = "[0:v]setpts=PTS-STARTPTS[s0];" + _fit_filter(W, H, "s0")
             prev_tr = (ms[k - 2].get("tr") or c.get("transition")) if k > 1 else None
             if prev_tr == "flash":
                 vf += ",fade=t=in:st=0:d=0.25:color=white"
@@ -683,7 +787,7 @@ def export_video(cfg, cid):
             progress(78, "Preparing the outro")
             if joins:
                 joins[-1] = "cut"
-            pieces.append(_norm_piece(cfg, outro, tmp / "outro.mp4"))
+            pieces.append(_norm_piece(cfg, outro, tmp / "outro.mp4", W=OW, H=OH))
         joins = joins[:len(pieces) - 1]
         lens = [probe(p)[0] for p in pieces]
         progress(82, "Joining the moments")
@@ -728,17 +832,20 @@ def export_video(cfg, cid):
         first = 1 if intro_len else 0
         mlens = [lens[first + j] - (FADE if first + j < len(joins) and joins[first + j] == "fade" else 0)
                  for j in range(len(ms))]
-        ch = chapters(c, mlens, intro_len)
+        ch = "" if tall(c) else chapters(c, mlens, intro_len)
         if ch:
             out.with_name(out.stem + " - chapters.txt").write_text(
                 "Paste these into the YouTube description:\n\n" + ch, encoding="utf-8")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    if not to_folder:
+        return out
     print(f"  exported: {out}")
     c = get(cid)
     c["exported_to"] = str(out)
     save_json(_path(cid), c)
-    progress(100, f"{'Montage' if c.get('kind') == 'collection' else 'Compilation'} exported ({_mmss(probe(out)[0])})")
+    word = {"collection": "Montage", "vproject": "Short"}.get(c.get("kind"), "Compilation")
+    progress(100, f"{word} exported ({_mmss(probe(out)[0])})")
     return out
 
 
@@ -816,6 +923,90 @@ def export_premiere(cfg, cid):
     save_json(_path(cid), c)
     progress(100, "Exported for Premiere")
     return folder
+
+
+def _origin(c):
+    """(clips.json path, its data, the Short) this project came from, if that Short is still in Review/Approved."""
+    from .util import load_config
+    o = c.get("origin") or {}
+    if not o.get("job"):
+        return None
+    cfg = load_config()
+    jf = Path(cfg["paths"]["output_dir"]) / o["job"] / "clips.json"
+    data = load_json(jf)
+    clip = next((x for x in (data or {}).get("clips", []) if x["id"] == o.get("id")), None)
+    if not clip or clip.get("status") not in ("pending", "approved") or clip.get("deleted"):
+        return None
+    return jf, data, clip
+
+
+def save_short(cfg, cid, mode="over"):
+    """Video editor tab: render the Short project (9:16) and put it back where it came from - over the original
+    Short (same place in Review/Approved, an Approved one keeps its YouTube slot), or as a new Short next to it."""
+    from .library import delete_files
+    from .shortedit import _new_id
+    c = get(cid)
+    if not tall(c):
+        raise SystemExit("[!] Only Short projects can be saved as a Short.")
+    org = _origin(c)
+    if not org:
+        raise SystemExit("[!] The Short this came from isn't in Review or Approved any more. Use Export instead.")
+    jf, data, clip = org
+    tmp = jf.parent / f"_save_{cid}.mp4"
+    export_video(cfg, cid, out=tmp)
+    progress(95, "Saving the Short")
+    length = round(probe(tmp)[0], 1)
+    if mode == "copy":
+        new_id = _new_id(data, clip["id"])
+        name = f"clip_{new_id}_v1.mp4"
+    else:
+        name = f"clip_{clip['id']}_v{int(clip.get('version', 1)) + 1}.mp4"
+    final = jf.parent / name
+    shutil.move(str(tmp), final)
+    poster = final.with_suffix(".jpg")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", final.name, "-frames:v", "1", "-vf", "scale=360:-2",
+                    poster.name], check=True, cwd=jf.parent)
+    data = load_json(jf)
+    clip = next(x for x in data["clips"] if x["id"] == clip["id"])
+    if mode == "copy":
+        nc = {k: v for k, v in clip.items() if k not in ("youtube_id", "publish_at", "deleted")}
+        nc.update(id=new_id, file=final.name, poster=poster.name, version=1, length=length, short_edited=True,
+                  edited_from=clip["id"])
+        data["clips"].insert(data["clips"].index(clip) + 1, nc)
+        save_json(jf, data)
+        progress(100, f"Saved as a new Short next to the old one ({_mmss(length)})")
+        return
+    old = dict(clip)
+    clip.update(file=final.name, poster=poster.name, version=int(clip.get("version", 1)) + 1, length=length,
+                short_edited=True)
+    save_json(jf, data)
+    if old.get("file") != clip["file"]:
+        delete_files(jf.parent, old)        # the previous version, only once the new one is saved
+    progress(100, f"Short saved ({_mmss(length)})")
+
+
+def project_for(cfg, job, clip_id):
+    """The Short project for a Short (made the first time, with the Short as its only part)."""
+    for f in sorted(FOLDER.glob("*/comp.json")) if FOLDER.exists() else []:
+        c = load_json(f)
+        if c and tall(c) and (c.get("origin") or {}).get("job") == job and c["origin"].get("id") == clip_id:
+            return c["id"]
+    jf = Path(cfg["paths"]["output_dir"]) / job / "clips.json"
+    clip = next((x for x in (load_json(jf) or {}).get("clips", []) if x["id"] == clip_id), None)
+    if not clip:
+        raise SystemExit("[!] That Short wasn't found.")
+    c = new(clip.get("title") or "Short", 60, "vproject")
+    c["origin"] = {"job": job, "id": clip_id}
+    save_json(_path(c["id"]), c)
+    try:
+        add_short(cfg, c["id"], job, clip_id)
+    except SystemExit:
+        shutil.rmtree(_path(c["id"]).parent, ignore_errors=True)
+        raise
+    h = _hist_path(c["id"])                 # the first part isn't an Undo step
+    if h.exists():
+        h.unlink()
+    return c["id"]
 
 
 def in_use(cid):

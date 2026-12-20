@@ -41,7 +41,7 @@ class Runner:
         return self.proc is not None and self.proc.poll() is None
 
     QUEUEABLE = ("rerender", "export", "fromsearch", "compadd", "compexport", "coladd", "compaddrange", "compaddfile",
-                 "roto")
+                 "roto", "vprojsave")
 
     def start(self, kind, args, label, section_len=None):
         """True = started, "queued" = waits for the current job, False = refused (something else is running)."""
@@ -376,11 +376,6 @@ def make_handler():
             if p == "/api/vedit/list":
                 from .shortedit import listing
                 return self._send(200, listing(cfg))
-            if p == "/api/vedit/info":
-                from .shortedit import info
-                from urllib.parse import parse_qs
-                q = parse_qs(urlparse(self.path).query)
-                return self._send(200, info(cfg, q["job"][0], q["id"][0]))
             if p == "/api/plan":
                 from .upload import plan
                 return self._send(200, plan(cfg))
@@ -721,12 +716,9 @@ def make_handler():
                 elif kind == "syncfix":
                     args = ["syncfix", body["sid"], "--search"] if body.get("sid") else ["syncfix", body["job"], body["id"]]
                     label = "Converting the stream so it plays smoothly (one time, a few minutes)..."
-                elif kind == "shortedit":
-                    spec = DATA / "shortedit_spec.json"
-                    save_json(spec, {"job": body["job"], "id": body["id"], "parts": body.get("parts") or [],
-                                     "mode": "copy" if body.get("mode") == "copy" else "over"})
-                    args = ["shortedit", str(spec)]
-                    label = "Saving your edit as a new Short..." if body.get("mode") == "copy" else "Saving your edit..."
+                elif kind == "vprojsave":
+                    args = ["vprojsave", str(body["comp"])] + (["--copy"] if body.get("mode") == "copy" else [])
+                    label = "Saving as a new Short..." if body.get("mode") == "copy" else "Saving the Short..."
                 elif kind == "rerender":
                     args = ["rerender", body["job"], body["id"], str(float(body["start"])), str(float(body["end"]))] + \
                         (["--layout", body["layout"]] if body.get("layout") else [])
@@ -820,6 +812,12 @@ def make_handler():
                     _sj(live.STATE, {"state": "idle"})
                     return self._send(200, {"ok": True})
                 return self._send(400, {"error": "unknown action"})
+            if p == "/api/vproj_open":        # Edit on a Short -> its Short project in the Video editor tab
+                from .compile import project_for
+                try:
+                    return self._send(200, {"ok": True, "id": project_for(cfg, str(body["job"]), str(body["id"]))})
+                except SystemExit as e:
+                    return self._send(400, {"error": str(e).replace("[!] ", "")})
             if p == "/api/comp":
                 from . import compile as comp
                 try:

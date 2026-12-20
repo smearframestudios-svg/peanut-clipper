@@ -1,5 +1,14 @@
 # What's new
 
+## 1.23.0
+- The Video editor tab is now the full timeline editor, the same one as Compilations, but in 9:16 for Shorts. It replaces the simple editor from 1.22.0.
+- Press Edit on any Short in Review or Approved (or Open a Short on the Video editor tab) and it lands on the timeline, ready to edit. Each Short gets its own project, so you can come back to it later.
+- Everything the timeline editor does works here: drag a part's yellow edges to change its timing, split at the playhead, drag parts to reorder, delete, undo, words on screen, zoom (Close-up on Peanut or Gameplay), transitions (cut, flash, fade), intro, outro and music.
+- + Add brings in more Shorts from Review or Approved, or a clip from your PC (wide clips get blurred top and bottom).
+- Save over the Short puts the finished video back in place of the Short it came from (an Approved Short keeps its YouTube slot). Save as new Short keeps both. Export 1080x1920 and Export for Premiere work too.
+- If the stream is still on your PC, Re-cut from the stream lets you move a Short past its original edges or change its layout.
+- Compilations stay 16:9, exactly as before.
+
 ## 1.22.0
 - New Video editor tab: edit any Short from Review or Approved, even after its stream was deleted. It works on the Short itself.
 - Split a Short into parts, delete parts, or cut everything before or after the yellow line. Undo goes back up to 40 steps, and Start over brings the whole Short back.

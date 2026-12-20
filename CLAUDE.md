@@ -44,9 +44,10 @@ overlays/, client_secret.json, token.json, hardware.json, processed.json, logs),
   head-only via shell colour + convex hull, leave-out boxes with time ranges; resolve(spec) short/part/upload; outputs ProRes 4444 .mov / green mp4 / PNGs in exports/Cut-outs),
   `longvid.py` (Make: Long video / Both on the Make Shorts box: pipeline.fetch_source + check_video shared with process_vod, Detector with longer/closer
   moments and min_score 0, pick() best until long_minutes, saved as a compilation via compile.copy_range; data/last_longvid.json for the page),
-  `shortedit.py` (Video editor tab #vedit, VE state in app_page: edits a Short's own file - parts [{a,b,zoom{x,y,s},text}] in Short seconds;
-  /api/vedit/list|info, `shortedit` job reads data/shortedit_spec.json; mode over = clip_<id>_v<n+1> + delete old, copy = new id <id>e<n> with edited_from;
-  Review Edit falls back to it when the stream is gone, Approved rows have Edit),
+  Video editor tab (#vedit) = the Compilations timeline editor in 9:16: compile.py kind "vproject" (tall(c), shape vertical,
+  origin {job,id}, parts are 1080x1920 60 fps files via _tall_copy, zoom from tall_boxes()); the page moves #cmpHead/#cmpBody/#cmpFoot
+  between #cmpHost and #veHost (edSetMode wide|tall, EDSAVE keeps each shape's list); Edit buttons -> /api/vproj_open (project_for),
+  `vprojsave` job = compile.save_short (over / --copy back into the Short's clips.json); shortedit.py = default_box, listing, _new_id,
   `inbox.py` (Auto-clip folder card: settings watch_enabled/watch_folder/watch_after move|delete|keep/watch_layout; app.inbox_watcher starts
   `python -m clipper inbox --one` when idle, auto.run_auto calls inbox.run_all; state in data/inbox.json, per-file claims in data/inbox_claims/),
   `live.py` (Record live: separate background process, state in data/live.json + heartbeat, stop via data/live.stop;

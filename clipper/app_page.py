@@ -28,33 +28,6 @@ button.pill{cursor:pointer;font:inherit;font-size:12px}button.pill:hover{color:v
 pre.notes{white-space:pre-wrap;background:#0f1012;border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 "Segoe UI",sans-serif;color:#d6d7db;max-height:240px;overflow:auto}
 main{max-width:1180px;margin:0 auto;padding:28px}
 section{display:none}section.on{display:block}
-.ve{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
-.ve-list{padding:14px;position:sticky;top:76px;max-height:calc(100vh - 96px);display:flex;flex-direction:column;gap:8px}
-.ve-list .rows{overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}
-.ve-row{display:flex;gap:10px;align-items:center;padding:6px;border-radius:10px;border:1px solid transparent;cursor:pointer;background:none;color:var(--text);font:inherit;text-align:left;width:100%}
-.ve-row:hover{background:var(--panel2)}.ve-row.on{border-color:#4f8cff;background:var(--panel2)}
-.ve-row img{width:44px;height:78px;object-fit:cover;border-radius:6px;background:#000;flex:none}
-.ve-row .t{font-weight:700;font-size:13px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.ve-main{padding:16px}.ve-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ve-top h3{margin:0;font-size:17px;flex:1;min-width:0}
-.ve-body{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.ve-stage{position:relative;height:min(62vh,640px);aspect-ratio:9/16;background:#000;border-radius:12px;overflow:hidden;flex:none}
-.ve-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:0 0}
-.ve-box{position:absolute;border:2px solid #ffd34d;box-shadow:0 0 0 9999px rgba(0,0,0,.45);cursor:move;display:none}
-.ve-box i{position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;background:#ffd34d;border-radius:4px;cursor:nwse-resize}
-.ve-box b{position:absolute;left:0;top:0;border-radius:0 0 6px 0!important;font-size:12px;background:#ffd34d;color:#1a1400;padding:2px 7px;border-radius:6px;white-space:nowrap}
-@font-face{font-family:PCTitle;src:url(/fonts/title.ttf)}
-.ve-text{position:absolute;left:9%;right:9%;top:60%;text-align:center;font-family:PCTitle,sans-serif;color:#fff;line-height:1.08;pointer-events:none;display:none;paint-order:stroke fill;-webkit-text-stroke:3px #000}
-.ve-text span{background:rgba(10,10,12,.59);padding:.1em .35em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.ve-side{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px}
-.ve-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ve-ctrl .btn{padding:8px 11px;font-size:13px}
-.ve-tl{position:relative;height:54px;background:#0f1012;border:1px solid var(--line);border-radius:10px;display:flex;overflow:hidden;cursor:pointer;user-select:none}
-.ve-tl .pt{position:relative;height:100%;border-right:2px solid #111214;background:#2b3448;color:#cfd6e6;font-size:11px;padding:4px 6px;overflow:hidden;white-space:nowrap;box-sizing:border-box}
-.ve-tl .pt.on{background:#3d5ea8;color:#fff;outline:2px solid #8fb3ff;outline-offset:-2px}
-.ve-tl .ph{position:absolute;top:0;bottom:0;width:2px;background:#ffd34d;pointer-events:none}
-.ve-part{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.ve-part input[type=text]{width:100%;padding:9px;box-sizing:border-box}
-.ve-save{display:flex;gap:8px;flex-wrap:wrap}.ve-save .btn{flex:1;min-width:160px}
-@media (max-width:1000px){.ve{grid-template-columns:1fr}.ve-list{position:static;max-height:320px}}
 h2{margin:0 0 4px;font-size:22px}p.sub{margin:0 0 22px;color:var(--mute)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
 .card h3{margin:0 0 12px;font-size:16px}
@@ -156,7 +129,13 @@ a{color:var(--blue)}
 .ed-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px}
 .ed-player{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
 .ed-player video{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0}
-.ed-ov{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:rgba(10,10,12,.6);color:#fff;font:italic 900 clamp(16px,2.6vw,34px)/1.1 "Segoe UI",sans-serif;padding:6px 18px;border-radius:8px;display:none;max-width:84%;text-align:center;text-shadow:0 0 3px #000,0 0 3px #000}
+.edtall .ed-grid{grid-template-columns:auto minmax(300px,1fr)}
+.edtall .ed-player{aspect-ratio:9/16;height:min(56vh,640px);width:auto;margin:0 auto}
+.edtall .ed-ov{top:60%;bottom:auto;font-size:clamp(14px,3.2vh,30px)}
+.edtall .wideonly{display:none!important}body:not(.edtall) .tallonly{display:none!important}
+.vp-from{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+@font-face{font-family:PCTitle;src:url(/fonts/title.ttf)}
+.ed-ov{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:rgba(10,10,12,.6);color:#fff;font:clamp(16px,2.6vw,34px)/1.1 PCTitle,"Segoe UI",sans-serif;padding:6px 18px;border-radius:8px;display:none;max-width:84%;text-align:center;text-shadow:0 0 3px #000,0 0 3px #000}
 .ed-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5a5d66;font-size:14px;pointer-events:none}
 .ed-insp{background:var(--panel2);border-radius:12px;padding:14px;font-size:14px}
 .ed-insp .k{color:var(--mute);font-size:12px;margin:10px 0 4px}.ed-insp input[type=text]{width:100%}
@@ -372,7 +351,7 @@ select{background:#0f1012;border:1px solid var(--line);color:var(--text);border-
 </section>
 
 <section id="review">
-  <h2>Review</h2><p class="sub">Watch each Short. Click <b>Edit</b> to move the start or end (see the whole stream around it), fix the title, then Approve or Reject. Tick the box in the corner of a Short to pick many at once (Shift-click picks every Short in between).</p>
+  <h2>Review</h2><p class="sub">Watch each Short. Click <b>Edit</b> to open a Short in the Video editor (timeline, split, trim, words, zoom), fix the title, then Approve or Reject. Tick the box in the corner of a Short to pick many at once (Shift-click picks every Short in between).</p>
   <div class="selbar" id="selBar" style="display:none"><b id="selN">0 selected</b>
     <button class="btn" id="selAll">Select all</button><button class="btn" id="selNone">Select none</button><button class="btn" id="selOld">Select oldest 50</button>
     <span class="grow"></span><button class="btn" id="selOk">Approve selected</button><button class="btn danger" id="selNo">Reject selected</button></div>
@@ -380,39 +359,8 @@ select{background:#0f1012;border:1px solid var(--line);color:var(--text);border-
 </section>
 
 <section id="vedit">
-  <h2>Video editor</h2><p class="sub">Edit any Short from Review or Approved. This works on the Short itself, even after its stream was deleted. Split it, cut parts out, zoom in on Peanut, add words, then save.</p>
-  <div class="ve">
-    <div class="card ve-list"><input type="text" id="veFind" placeholder="Find a Short by title" style="padding:9px">
-      <select id="veWhich" style="padding:8px"><option value="all">Review and Approved</option><option value="pending">Review only</option><option value="approved">Approved only</option></select>
-      <div class="tiny mute" id="veCount"></div><div class="rows" id="veRows"></div></div>
-    <div class="card ve-main">
-      <div id="veEmpty" class="mute" style="padding:40px 10px;text-align:center">Pick a Short on the left to edit it.</div>
-      <div id="veEd" style="display:none">
-        <div class="ve-top"><h3 id="veTitle"></h3><span class="chip" id="veStatus"></span><button class="btn sm" id="veStream" style="display:none" title="The full stream is still on your PC: move the start or end past the Short's edges, change the layout">Open stream editor</button></div>
-        <div class="ve-body">
-          <div class="ve-stage" id="veStage"><video id="veVid" preload="metadata" playsinline></video><div class="ve-text" id="veText"><span></span></div><div class="ve-box" id="veBox"><b>Close-up</b><i></i></div></div>
-          <div class="ve-side">
-            <div class="ve-ctrl"><button class="btn" id="vePlay">&#9654; Play</button><span class="tiny" id="veTime">0:00.0 / 0:00.0</span></div>
-            <div class="ve-tl" id="veTl"></div>
-            <div class="ve-ctrl">
-              <button class="btn" id="veSplit" title="Split the part under the yellow line (S)">&#9986; Split here</button>
-              <button class="btn" id="veDel" title="Delete the selected part (Delete key)">Delete part</button>
-              <button class="btn" id="veCutA" title="Remove everything before the yellow line">Cut before line</button>
-              <button class="btn" id="veCutB" title="Remove everything after the yellow line">Cut after line</button>
-              <button class="btn" id="veUndo" title="Ctrl+Z">Undo</button>
-              <button class="btn" id="veReset">Start over</button></div>
-            <div class="ve-part" id="vePart">
-              <div class="row" style="gap:8px"><b id="vePartN">Part 1</b><span class="tiny mute" id="vePartLen"></span></div>
-              <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="veZoom"> Close-up on Peanut <span class="tiny mute">(drag the yellow box; drag its corner to resize)</span></label>
-              <div><div class="tiny mute" style="margin-bottom:4px">Words on screen for this part</div><input type="text" id="veWords" maxlength="120" placeholder="Leave empty for none"></div>
-            </div>
-            <div class="ve-save"><button class="btn main" id="veSaveOver">Save over this Short</button><button class="btn" id="veSaveCopy">Save as a copy</button></div>
-            <div class="tiny mute" id="veSaveNote">Saving makes a new video file from your parts. "Save over" replaces this Short (an Approved one keeps its YouTube slot). "Save as a copy" keeps the old one too.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <h2>Video editor</h2><p class="sub">Edit Shorts on a timeline, the same editor as Compilations but in 9:16. Press <b>Edit</b> on any Short in Review or Approved (or <b>Open a Short</b> below), then split, trim, reorder, add more Shorts or clips, words, zoom, transitions and music. Save it back over the Short, as a new Short, or export it.</p>
+  <div id="veHost"></div>
 </section>
 
 <section id="upload">
@@ -442,12 +390,14 @@ select{background:#0f1012;border:1px solid var(--line);color:var(--text);border-
 
 <section id="comps">
   <h2>Compilations</h2><p class="sub">Long 16:9 videos: the ones Make Shorts builds (Long video), and ones you put together from keyword searches (like every GTA crash). Edit them here, then export.</p>
-  <div class="card">
-    <div class="cmp-head"><select id="cmpPick"></select><button class="btn" id="cmpNew">New compilation</button>
+  <div id="cmpHost">
+  <div class="card" id="cmpHead">
+    <div class="cmp-head"><select id="cmpPick"></select><button class="btn tallonly main" id="vpOpenBtn">Open a Short</button><button class="btn" id="cmpNew">New compilation</button>
       <button class="btn" id="cmpRen">Rename</button><button class="btn no" id="cmpDel">Delete</button>
-      <span style="margin-left:auto" class="tiny mute">Goal (minutes) <input type="number" class="small" id="cmpGoal" min="1" max="240" step="1" style="width:80px"></span></div>
+      <span style="margin-left:auto" class="tiny mute wideonly">Goal (minutes) <input type="number" class="small" id="cmpGoal" min="1" max="240" step="1" style="width:80px"></span></div>
     <div class="cmp-head" style="margin-top:14px"><b id="cmpLen" style="font:700 18px Consolas,monospace;color:var(--acc)"></b>
       <div class="cmp-bar" id="cmpBar"><i></i></div><span class="tiny mute" id="cmpLeft"></span></div>
+    <div class="vp-from tallonly" id="vpFrom"></div>
   </div>
   <div class="card" id="cmpBody">
     <div class="ed-grid">
@@ -462,7 +412,7 @@ select{background:#0f1012;border:1px solid var(--line);color:var(--text);border-
     </div>
     <div class="ed-tl" id="edTl"></div>
     <div class="row tiny mute" style="justify-content:space-between"><span>Drag parts to reorder &middot; drag the yellow edges to trim &middot; right-click to remove</span>
-      <span>+ Add: scrub the whole stream and mark a new part</span></div>
+      <span class="wideonly">+ Add: scrub the whole stream and mark a new part</span><span class="tallonly">+ Add: more Shorts, or a clip from your PC</span></div>
     <div id="edAdd" class="ed-add" style="display:none">
       <div class="row"><b>Add a part from the stream</b><span class="tiny mute" id="edAddWhere"></span><button class="link" id="edAddX" style="margin-left:auto">Close</button></div>
       <video id="edSrc" controls preload="none" playsinline></video>
@@ -470,35 +420,38 @@ select{background:#0f1012;border:1px solid var(--line);color:var(--text);border-
         <span class="mono" id="edMarks">Start - &middot; End -</span><button class="btn main" id="edAddGo" style="margin-left:auto">Add this part</button></div>
     </div>
     <div id="edAddMenu" class="ed-menu" style="display:none">
-      <button data-a="stream">From this stream<small>Scrub and mark a start and end</small></button>
+      <button data-a="stream" class="wideonly">From this stream<small>Scrub and mark a start and end</small></button>
       <button data-a="clip">Clip from your PC<small>MP4, MOV, MKV, WEBM</small></button>
-      <button data-a="short">A Short from Review<small>Pick from your Review list</small></button></div>
+      <button data-a="short">A Short<small id="edShortsSub">Pick from your Review list</small></button></div>
     <input type="file" id="edClipFile" accept="video/*,.mp4,.mov,.mkv,.webm,.m4v,.avi,.ts,.flv,.wmv,.mts" style="display:none">
     <div id="edClip" class="ed-add" style="display:none">
       <div class="row"><b>Clip from your PC</b><span class="tiny mute" id="edClipWhere"></span><button class="link" id="edClipX" style="margin-left:auto">Cancel</button></div>
       <div class="tiny mute" id="edClipMsg" style="margin-top:8px"></div><div class="bar" style="margin-top:6px"><i id="edClipFill"></i></div>
-      <div class="tiny mute" style="margin-top:8px">The whole clip goes in as one part (made 1920x1080, 60 fps). Trim it on the timeline like any other part. Vertical clips get blurred sides.</div></div>
+      <div class="tiny mute" style="margin-top:8px" id="edClipNote">The whole clip goes in as one part (made 1920x1080, 60 fps). Trim it on the timeline like any other part. Vertical clips get blurred sides.</div></div>
     <div id="edShorts" class="ed-add" style="display:none">
-      <div class="row"><b>A Short from Review</b><span class="tiny mute" id="edShortsWhere"></span><button class="link" id="edShortsX" style="margin-left:auto">Close</button></div>
-      <div class="tiny mute" style="margin-top:6px">Goes in wide (16:9) with 5 seconds extra on each side while the stream is still on your PC; after that, the vertical Short with blurred sides.</div>
+      <div class="row"><b id="edShortsHead">A Short from Review</b><span class="tiny mute" id="edShortsWhere"></span><button class="link" id="edShortsX" style="margin-left:auto">Close</button></div>
+      <input type="text" id="edShortsFind" placeholder="Find a Short by title" style="margin-top:8px;padding:8px;width:100%;box-sizing:border-box">
+      <div class="tiny mute" style="margin-top:6px" id="edShortsNote">Goes in wide (16:9) with 5 seconds extra on each side while the stream is still on your PC; after that, the vertical Short with blurred sides.</div>
       <div class="ed-shorts" id="edShortsList"></div></div>
     <div class="ed-row" style="margin-top:14px"><span class="tiny mute">Between parts (unless a part says otherwise)</span>
       <span class="seg" id="cmpTr"><button data-v="cut">Cut</button><button data-v="flash">Flash</button><button data-v="fade">Fade</button></span>
       <span class="tiny mute" style="margin-left:12px">Numbers on screen</span>
       <span class="seg" id="cmpNum"><button data-v="1">On</button><button data-v="0">Off</button></span>
-      <span style="margin-left:auto" class="row"><button class="btn" id="cmpShuffle">Shuffle</button><button class="btn" id="cmpOldest">Oldest first</button></span></div>
+      <span style="margin-left:auto" class="row wideonly"><button class="btn" id="cmpShuffle">Shuffle</button><button class="btn" id="cmpOldest">Oldest first</button></span></div>
   </div>
-  <div class="card">
+  <div class="card" id="cmpFoot">
     <div class="ed-row" style="margin-top:0"><span class="tiny mute">Intro</span><select id="edIntro"></select>
       <span class="tiny mute">Outro</span><select id="edOutro"></select>
       <span class="tiny mute">Music bed</span><select id="edMusic"></select>
       <span class="row tiny" id="edVolBox"><input type="range" id="edVol" min="0" max="60" step="1" style="width:110px"><span class="mono" id="edVolV"></span></span>
       <button class="btn" id="edMediaUp">Upload clip or music</button><input type="file" id="edMediaFile" accept="video/*,audio/*,.mp3,.wav,.m4a,.mp4,.mov" style="display:none"></div>
-    <div class="ed-row"><button class="btn" id="edChap">Chapters for YouTube</button>
-      <span style="margin-left:auto" class="row"><button class="btn" id="cmpPrem">Export for Premiere</button><button class="btn main" id="cmpExport">Export 1920x1080</button></span></div>
+    <div class="ed-row"><button class="btn wideonly" id="edChap">Chapters for YouTube</button>
+      <span style="margin-left:auto" class="row"><button class="btn" id="cmpPrem">Export for Premiere</button><button class="btn" id="cmpExport">Export 1920x1080</button>
+        <button class="btn tallonly" id="vpCopy">Save as new Short</button><button class="btn main tallonly" id="vpSave">Save over the Short</button></span></div>
     <div id="edChapBox" style="display:none;margin-top:10px"><textarea id="edChapTxt" rows="7" style="width:100%;font:13px Consolas,monospace" readonly></textarea>
       <div class="row tiny mute" style="margin-top:6px">From each part's title (edit titles on the right). Also saved next to the exported video. <button class="btn" id="edChapCopy" style="margin-left:auto">Copy</button></div></div>
-    <p class="tiny mute" style="margin:10px 0 0">Your edits are saved as you go. Premiere = every part as its own file + a ready-made sequence (File &rarr; Import &rarr; the .xml); zoom, text, intro/outro and music are in the 1920x1080 export.</p>
+    <p class="tiny mute" style="margin:10px 0 0" id="cmpFootNote">Your edits are saved as you go. Premiere = every part as its own file + a ready-made sequence (File &rarr; Import &rarr; the .xml); zoom, text, intro/outro and music are in the 1920x1080 export.</p>
+  </div>
   </div>
 </section>
 
@@ -819,9 +772,9 @@ async function api(path,body){
 }
 // tabs
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
-function show(t){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+function show(t){edSetMode(t==='vedit'?'tall':'wide');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
-  if(t==='review')loadClips(); if(t==='comps')loadComps(); if(t==='cols')loadCols(); if(t==='history')loadHistory(); if(t==='titles')loadTitles(); if(t==='settings')loadStorage(); if(t==='upload')loadPlan(); if(t==='settings')fillSettings(); if(t==='layout')initLayout(); if(t==='vedit')veLoadList(); if(t!=='vedit'&&typeof veStop==='function'&&VE)veStop();}
+  if(t==='review')loadClips(); if(t==='comps')loadComps(); if(t==='cols')loadCols(); if(t==='history')loadHistory(); if(t==='titles')loadTitles(); if(t==='settings')loadStorage(); if(t==='upload')loadPlan(); if(t==='settings')fillSettings(); if(t==='layout')initLayout(); if(t==='vedit')loadComps();}
 
 // ---------- state polling ----------
 let down=0, quitting=false, reloadWhenBack=false;
@@ -860,7 +813,7 @@ function drawJob(j){
     if(j.kind==='compadd'){addingNow={};loadComps();if(j.ok)toast('<b>'+esc(j.label)+'</b>')}
     if(j.kind==='coladd'){colAdding={};edAdding={};loadCols();loadComps().then(()=>{if($('edShorts').style.display!=='none')edShortsOpen()});if(j.ok)toast('<b>'+esc(j.label)+'</b>')}
     if(j.kind==='roto')cutFinished(j);
-    if(j.kind==='shortedit')veSaved(j.ok);
+    if(j.kind==='vprojsave'){if(j.ok){toast('<b>'+esc(j.label)+'</b>');if(EDMODE==='tall')loadComps()}}
     if(j.kind==='layoutcut'&&j.ok){const im=$('lyCutImg');im.src='/layout_cut.png?t='+Date.now();im.style.display='block'}
     if(j.kind==='compaddfile'){loadComps();if(j.ok)toast('<b>'+esc(j.label)+'</b>')}
     if(j.ok&&j.kind==='compexport'){loadComps();loadCols();const f=S.settings.export_folder||S.default_export;
@@ -1325,24 +1278,43 @@ let CMP=null,CMPS=[],cmpCur=null,crashWords='',CMPMEM={};
 try{cmpCur=localStorage.getItem('pc_comp')}catch(e){}
 const mmss=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const nth=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4]||'th');
-function setCur(id){cmpCur=id;try{localStorage.setItem('pc_comp',id||'')}catch(e){}}
-async function loadComps(){const r=await api('/api/comps');CMPS=r.comps;crashWords=r.crash_words;CMPMEM=r.members||{};markEd();
+function setCur(id){cmpCur=id;try{localStorage.setItem(EDMODE==='tall'?'pc_vproj':'pc_comp',id||'')}catch(e){}}
+// One timeline editor, two shapes: 'wide' = Compilations tab (16:9), 'tall' = Video editor tab (9:16 Short projects).
+// The editor's cards move between the two tabs; each shape keeps its own list and current project.
+let EDMODE='wide';const EDSAVE={};
+function edSetMode(m){if(m===EDMODE)return;edStop(true);for(const id of ['edAdd','edClip','edShorts','edAddMenu'])$(id).style.display='none';
+  EDSAVE[EDMODE]={CMP,CMPS,cmpCur,sel:ED.sel,T:ED.T};EDMODE=m;const st=EDSAVE[m];
+  if(st){CMP=st.CMP;CMPS=st.CMPS;cmpCur=st.cmpCur;ED.sel=st.sel;ED.T=st.T}
+  else{CMP=null;CMPS=[];ED.sel=null;ED.T=0;try{cmpCur=localStorage.getItem(m==='tall'?'pc_vproj':'pc_comp')}catch(e){cmpCur=null}}
+  const host=m==='tall'?$('veHost'):$('cmpHost');for(const id of ['cmpHead','cmpBody','cmpFoot'])host.appendChild($(id));
+  document.body.classList.toggle('edtall',m==='tall');edModeText()}
+function edModeText(){const t=EDMODE==='tall';
+  $('cmpNew').textContent=t?'Blank project':'New compilation';$('cmpExport').textContent=t?'Export 1080x1920':'Export 1920x1080';
+  $('cmpExport').classList.toggle('main',!t);
+  $('edShortsSub').textContent=t?'From Review or Approved':'Pick from your Review list';
+  $('edClipNote').textContent=t?'The whole clip goes in as one part (made 1080x1920, 60 fps). Trim it on the timeline like any other part. Wide clips get blurred top and bottom.':
+    'The whole clip goes in as one part (made 1920x1080, 60 fps). Trim it on the timeline like any other part. Vertical clips get blurred sides.';
+  $('cmpFootNote').innerHTML=t?'Your edits are saved as you go. <b>Save over the Short</b> puts the finished video back in place of the Short it came from (an Approved one keeps its YouTube slot). <b>Save as new Short</b> keeps both. Export makes an MP4 in your export folder; Premiere gets every part as its own file + a sequence.':
+    'Your edits are saved as you go. Premiere = every part as its own file + a ready-made sequence (File &rarr; Import &rarr; the .xml); zoom, text, intro/outro and music are in the 1920x1080 export.'}
+async function loadComps(){const tall=EDMODE==='tall';const r=await api('/api/comps'+(tall?'?kind=vproject':''));CMPS=r.comps;
+  if(!tall){crashWords=r.crash_words;CMPMEM=r.members||{};markEd()}
   if(!CMPS.some(c=>c.id===cmpCur))setCur(CMPS[0]?CMPS[0].id:null);
   const opts=CMPS.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${c.count})</option>`).join('');
-  $('cmpPick').innerHTML=opts||'<option value="">No compilations yet</option>';
-  $('kwComp').innerHTML=opts+'<option value="__new">+ New compilation...</option>';
-  if(cmpCur){$('cmpPick').value=cmpCur;$('kwComp').value=cmpCur}
+  $('cmpPick').innerHTML=opts||`<option value="">${tall?'No Short projects yet':'No compilations yet'}</option>`;
+  if(!tall)$('kwComp').innerHTML=opts+'<option value="__new">+ New compilation...</option>';
+  if(cmpCur){$('cmpPick').value=cmpCur;if(!tall)$('kwComp').value=cmpCur}
   const prev=CMP&&CMP.id;CMP=cmpCur?await api('/api/comp?id='+encodeURIComponent(cmpCur)).catch(()=>null):null;
   if(!CMP||CMP.id!==prev){ED.sel=CMP&&CMP.moments[0]?CMP.moments[0].mid:null;ED.T=0;edStop(true)}
   drawComp();if(KW)markAdded()}
-async function newComp(){const name=prompt('Name for the new compilation:',`GTA crashes vol. ${CMPS.length+1}`);if(!name)return null;
-  const c=await api('/api/comp',{action:'new',name,goal:480});setCur(c.id);await loadComps();return c.id}
+async function newComp(){const tall=EDMODE==='tall';
+  const name=prompt(tall?'Name for the new Short project (add Shorts or clips to it with + Add):':'Name for the new compilation:',tall?'New Short':`GTA crashes vol. ${CMPS.length+1}`);if(!name)return null;
+  const c=await api('/api/comp',{action:'new',name,goal:tall?60:480,kind:tall?'vproject':'compilation'});setCur(c.id);await loadComps();return c.id}
 async function cmpDo(action,extra){if(!CMP)return;const r=await api('/api/comp',Object.assign({id:CMP.id,action},extra||{}));
   if(action==='delete'){setCur(null);CMP=null;await loadComps();return}CMP=r;
   if(!CMP.moments.some(m=>m.mid===ED.sel))ED.sel=CMP.moments[0]?CMP.moments[0].mid:null;
   ED.T=Math.min(ED.T,edTotal());drawComp();refreshCompMenus()}
 function refreshCompMenus(){const c=CMPS.find(x=>x.id===CMP.id);if(c){c.count=CMP.moments.length;c.name=CMP.name;
-  for(const sel of [$('cmpPick'),$('kwComp')]){const o=[...sel.options].find(o=>o.value===c.id);if(o)o.textContent=`${c.name} (${c.count})`}}
+  for(const sel of EDMODE==='tall'?[$('cmpPick')]:[$('cmpPick'),$('kwComp')]){const o=[...sel.options].find(o=>o.value===c.id);if(o)o.textContent=`${c.name} (${c.count})`}}
   if(KW)markAdded()}
 
 // ---------- the editor: player + inspector + timeline ----------
@@ -1354,7 +1326,9 @@ function edAt(T){const mp=edMap();for(const r of mp)if(T<r.start+r.len-0.01)retu
 function edSelM(){return CMP&&CMP.moments.find(m=>m.mid===ED.sel)}
 function edBoxes(){const src=(typeof LY!=='undefined'&&LY)||S.layouts;const l=(src.layouts||[]).find(x=>x.id===src.default)||(src.layouts||[])[0]||{};
   return{cam:l.avatar||{x:.7,y:.5,w:.3,h:.5},game:l.gameplay||{x:.15,y:0,w:.7,h:1}}}
-function edZoomCss(zoom){if(zoom!=='cam'&&zoom!=='game')return'';const b=edBoxes()[zoom],W=1920,H=1080;
+function edZoomCss(zoom){if(zoom!=='cam'&&zoom!=='game')return'';
+  if(EDMODE==='tall'){const z=CMP&&CMP.boxes&&CMP.boxes[zoom];if(!z||z.s>=0.999)return'';return`scale(${(1/z.s).toFixed(4)}) translate(${(-z.x*100).toFixed(3)}%,${(-z.y*100).toFixed(3)}%)`}
+  const b=edBoxes()[zoom],W=1920,H=1080;
   const sa=(CMP.source_w||16)/(CMP.source_h||9);let cw,ch;if(sa>=W/H){cw=W;ch=W/sa}else{cw=H*sa;ch=H}
   const ox=(W-cw)/2,oy=(H-ch)/2;let bw=b.w*cw,bh=b.h*ch;const cx=ox+b.x*cw+bw/2,cy=oy+b.y*ch+bh/2;
   if(bw/bh<W/H)bw=bh*W/H;else bh=bw*H/W;bw=Math.min(bw,W);bh=Math.min(bh,H);
@@ -1404,7 +1378,7 @@ function edTrimStart(e,el,mid,side){e.preventDefault();e.stopPropagation();const
     lb.textContent=`${idx} · ${mmss(nb-na)}`;el.style.flexGrow=(nb-na).toFixed(2);$('edTime').textContent=`${side==='a'?'Start':'End'} ${(side==='a'?na-(m.a0??a0):nb-(m.b0??b0))>=0?'+':''}${(side==='a'?na-(m.a0??a0):nb-(m.b0??b0)).toFixed(1)} s`};
   const up=async()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);ED.dragH=false;el.draggable=true;
     if(Math.abs(na-a0)<0.05&&Math.abs(nb-b0)<0.05){drawTimeline();return}
-    if((side==='a'&&a0+0.01>=0&&na<=0.001)||(side==='b'&&nb>=m.dur-0.001))toast("That's as far as this part goes (each part keeps 5 seconds extra on each side).");
+    if((side==='a'&&a0+0.01>=0&&na<=0.001)||(side==='b'&&nb>=m.dur-0.001))toast(EDMODE==='tall'?"That's as far as this part goes (the start or end of the Short).":"That's as far as this part goes (each part keeps 5 seconds extra on each side).");
     await cmpDo('trim',{mid,a:+na.toFixed(2),b:+nb.toFixed(2)});const r=edMap().find(x=>x.m.mid===mid);if(r)edSeek(side==='a'?r.start:Math.max(r.start,r.start+r.len-3),false)};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up)}
 // inspector (the selected part)
@@ -1413,13 +1387,13 @@ function drawInsp(){const box=$('edInsp'),m=edSelM();
   if(!m){box.innerHTML='<div class="mute">Pick a part on the timeline.</div>';return}
   const k=CMP.moments.indexOf(m)+1,tr=m.tr||'',zoom=m.zoom||'full',st=m.stream_t!=null?` &middot; ${mmss(m.stream_t)} in the stream`:'';
   box.innerHTML=`<b>Part ${k}</b><span class="tiny mute">${st} &middot; ${mmss(edLen(m))}</span>
-    <div class="k">Title (used for chapters)</div><input type="text" id="inTitle" value="${esc(m.title||'')}">
+    <div class="k">${EDMODE==='tall'?'Title':'Title (used for chapters)'}</div><input type="text" id="inTitle" value="${esc(m.title||'')}">
     <div class="k">Trim: start ${sgn(m.a-(m.a0??m.a))} / end ${sgn(m.b-(m.b0??m.b))}</div>
     <div class="row"><span class="tiny mute">Start</span><button class="btn sm" data-t="a,-1">-1s</button><button class="btn sm" data-t="a,1">+1s</button>
       <span class="tiny mute" style="margin-left:8px">End</span><button class="btn sm" data-t="b,-1">-1s</button><button class="btn sm" data-t="b,1">+1s</button></div>
     <div class="k">Into the next part</div><span class="seg" id="inTr"><button data-v="">Default (${esc(CMP.transition||'cut')})</button><button data-v="cut">Cut</button><button data-v="flash">Flash</button><button data-v="fade">Fade</button></span>
     <div class="k">Text on screen (first few seconds)</div><input type="text" id="inText" maxlength="120" placeholder="He really tried it" value="${esc(m.text||'')}">
-    <div class="k">Zoom</div><span class="seg" id="inZoom"><button data-v="full">Full</button><button data-v="cam">Peanut cam</button><button data-v="game">Gameplay</button></span>
+    <div class="k">Zoom</div><span class="seg" id="inZoom"><button data-v="full">Full</button><button data-v="cam">${EDMODE==='tall'?'Close-up on Peanut':'Peanut cam'}</button><button data-v="game">Gameplay</button></span>
     <div style="margin-top:12px"><button class="btn" id="inCut">Cut out Peanut</button></div>`;
   $('inCut').onclick=()=>{edStop();cutOpen({type:'part',comp:CMP.id,mid:m.mid})};
   box.querySelectorAll('#inTr button').forEach(b=>b.classList.toggle('on',b.dataset.v===tr));
@@ -1429,17 +1403,22 @@ function drawInsp(){const box=$('edInsp'),m=edSelM();
   $('inTitle').onchange=()=>cmpDo('moment',{mid:m.mid,title:$('inTitle').value});
   $('inText').onchange=async()=>{await cmpDo('moment',{mid:m.mid,text:$('inText').value});edSeek(edMap().find(x=>x.m.mid===m.mid).start,false)};
   box.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{const[s,d]=b.dataset.t.split(','),mm=edSelM();const a=s==='a'?mm.a+(+d):mm.a,bb=s==='b'?mm.b+(+d):mm.b;
-    if(a<0||bb>mm.dur){toast("That's as far as this part goes (each part keeps 5 seconds extra on each side).");return}if(bb-a<1)return;
+    if(a<0||bb>mm.dur){toast(EDMODE==='tall'?"That's as far as this part goes (the start or end of the Short).":"That's as far as this part goes (each part keeps 5 seconds extra on each side).");return}if(bb-a<1)return;
     await cmpDo('trim',{mid:mm.mid,a,b:bb});const r=edMap().find(x=>x.m.mid===mm.mid);edSeek(s==='a'?r.start:Math.max(r.start,r.start+r.len-3),false)})}
-function drawComp(){const has=!!CMP;['cmpRen','cmpDel','cmpExport','cmpPrem','cmpShuffle','cmpOldest','edPlay','edSplit','edDel','edChap'].forEach(id=>$(id).disabled=!has);
-  $('cmpGoal').disabled=!has;
+function drawComp(){const has=!!CMP,tall=EDMODE==='tall';['cmpRen','cmpDel','cmpExport','cmpPrem','cmpShuffle','cmpOldest','edPlay','edSplit','edDel','edChap','vpSave','vpCopy'].forEach(id=>$(id).disabled=!has);
+  $('cmpGoal').disabled=!has;vpFromDraw();
   if(!has){$('cmpLen').textContent='0:00';$('cmpBar').firstElementChild.style.width='0';$('cmpLeft').textContent='';$('edUndo').disabled=true;
-    $('edTl').innerHTML='<div class="empty" style="flex:1">Make a long video on the Make Shorts tab (Make: Long video), or start one with <b>New compilation</b> and use <b>+ Add to compilation</b> on keyword-search results.</div>';
+    $('edTl').innerHTML=tall?'<div class="empty" style="flex:1">Press <b>Edit</b> on a Short in Review or Approved, or <b>Open a Short</b> above. It goes on the timeline here, ready to edit.</div>':
+      '<div class="empty" style="flex:1">Make a long video on the Make Shorts tab (Make: Long video), or start one with <b>New compilation</b> and use <b>+ Add to compilation</b> on keyword-search results.</div>';
     $('edInsp').innerHTML='';return}
+  if(tall){const len=edTotal(),max=180;$('cmpLen').textContent=mmss(len);$('cmpBar').className='cmp-bar'+(len>max?'':' done');
+    $('cmpBar').firstElementChild.style.width=Math.min(100,len/max*100)+'%';
+    $('cmpLeft').textContent=(len>max?`Longer than 3:00, too long for a YouTube Short`:`Shorts can be up to 3:00`)+` · ${CMP.moments.length} part${CMP.moments.length===1?'':'s'}`;
+    $('vpSave').disabled=$('vpCopy').disabled=!CMP.origin_ok||!CMP.moments.length}
   const len=edTotal(),goal=CMP.goal||480;
-  $('cmpGoal').value=Math.round(goal/60);$('cmpLen').textContent=mmss(len);
+  if(!tall){$('cmpGoal').value=Math.round(goal/60);$('cmpLen').textContent=mmss(len);
   $('cmpBar').className='cmp-bar'+(len>=goal?' done':'');$('cmpBar').firstElementChild.style.width=Math.min(100,len/goal*100)+'%';
-  $('cmpLeft').textContent=len>=goal?`Goal of ${mmss(goal)} reached · ${CMP.moments.length} parts`:`goal ${mmss(goal)} - add about ${mmss(goal-len)} more · ${CMP.moments.length} parts`;
+  $('cmpLeft').textContent=len>=goal?`Goal of ${mmss(goal)} reached · ${CMP.moments.length} parts`:`goal ${mmss(goal)} - add about ${mmss(goal-len)} more · ${CMP.moments.length} parts`}
   $('edUndo').disabled=!CMP.undo;$('edUndo').textContent=CMP.undo?`Undo (${CMP.undo})`:'Undo';
   document.querySelectorAll('#cmpTr button').forEach(b=>b.classList.toggle('on',b.dataset.v===(CMP.transition||'cut')));
   document.querySelectorAll('#cmpNum button').forEach(b=>b.classList.toggle('on',b.dataset.v===(CMP.numbers?'1':'0')));
@@ -1450,7 +1429,7 @@ $('edSplit').onclick=async()=>{if(!CMP)return;const r=edAt(ED.T);if(!r)return;co
   edStop();await cmpDo('split',{mid:r.m.mid,t:+ft.toFixed(2)});ED.sel=CMP.moments[r.i+1].mid;drawComp()};
 $('edDel').onclick=async()=>{const m=edSelM();if(!m)return;edStop();await cmpDo('remove',{mid:m.mid});toast('Part removed. <b>Undo</b> brings it back.')};
 $('edUndo').onclick=async()=>{edStop();await cmpDo('undo')};
-document.addEventListener('keydown',e=>{if(!$('comps').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+document.addEventListener('keydown',e=>{if(!($('comps').classList.contains('on')||$('vedit').classList.contains('on'))||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
   if(e.key==='s'||e.key==='S'){e.preventDefault();$('edSplit').click()}
   else if(e.key===' '){e.preventDefault();$('edPlay').click()}
   else if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('edUndo').click()}
@@ -1481,7 +1460,7 @@ function edMenuOpen(){if(!CMP)return;const m=$('edAddMenu'),b=$('edAddBtn'),body
   m.style.display='';m.style.left=Math.max(0,br.right-pr.left-260)+'px';m.style.top=(br.bottom-pr.top+6)+'px'}
 document.addEventListener('click',e=>{const m=$('edAddMenu');if(m&&m.style.display!=='none'&&!m.contains(e.target))m.style.display='none'});
 $('edAddMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('edAddMenu').style.display='none';edStop();
-  if(b.dataset.a==='stream'){edPanels('edAdd');edAddOpen()}else if(b.dataset.a==='clip')$('edClipFile').click();else edShortsOpen()});
+  if(b.dataset.a==='stream'){edPanels('edAdd');edAddOpen()}else if(b.dataset.a==='clip')$('edClipFile').click();else edShortsOpen(false)});
 const EDC={xhr:null};
 $('edClipFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!CMP)return;
   if(EDC.xhr){toast('Wait for the clip that is uploading, or cancel it.');return}
@@ -1501,15 +1480,26 @@ $('edClipFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';i
   x.onabort=()=>{EDC.xhr=null;$('edClip').style.display='none';toast('Upload cancelled.')};
   x.open('POST',`/api/comp_upload?id=${encodeURIComponent(cid)}&name=${encodeURIComponent(f.name)}`);x.send(f)};
 $('edClipX').onclick=()=>{if(EDC.xhr)EDC.xhr.abort();else $('edClip').style.display='none'};
-async function edShortsOpen(){edPanels('edShorts');const box=$('edShorts'),list=$('edShortsList');box.style.display='';
-  $('edShortsWhere').textContent=edAfter().where;list.innerHTML='<div class="tiny mute">Loading your Review list...</div>';
-  const cs=await api('/api/clips').catch(()=>[]);
-  const inIt=new Set(CMP.moments.filter(m=>m.job).map(m=>m.job+'/'+m.clip_id));
-  if(!cs.length){list.innerHTML='<div class="tiny mute">Nothing in Review right now. Make some Shorts first.</div>';return}
+let ED_SH=[],ED_SH_OPEN=false;
+async function edShortsOpen(open){ED_SH_OPEN=!!open;const tall=EDMODE==='tall';if(!open&&!CMP)return;edPanels('edShorts');const box=$('edShorts'),list=$('edShortsList');box.style.display='';
+  $('edShortsHead').textContent=open?'Open a Short':tall?'Add a Short':'A Short from Review';
+  $('edShortsWhere').textContent=open?' - opens it on the timeline':edAfter().where;$('edShortsFind').value='';
+  $('edShortsNote').textContent=open?'Each Short gets its own project, so you can come back to it later.':tall?'Goes in as the Short itself (9:16).':'Goes in wide (16:9) with 5 seconds extra on each side while the stream is still on your PC; after that, the vertical Short with blurred sides.';
+  list.innerHTML='<div class="tiny mute">Loading your Shorts...</div>';
+  if(tall){const vs=await api('/api/vedit/list').catch(()=>[]);ED_SH=vs.map(c=>({job:c.job,id:c.id,title:c.title,poster:c.poster.split('/').pop(),length:c.length,stream_date:c.status==='approved'?'Approved':'Review'}))}
+  else ED_SH=await api('/api/clips').catch(()=>[]);
+  edShortsDraw();if(open)box.scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('edShortsFind').oninput=()=>edShortsDraw();
+function edShortsDraw(){const list=$('edShortsList'),q=$('edShortsFind').value.trim().toLowerCase(),open=ED_SH_OPEN;
+  const cs=ED_SH.filter(c=>!q||(c.title||'').toLowerCase().includes(q));
+  const inIt=new Set(open||!CMP?[]:CMP.moments.filter(m=>m.job).map(m=>m.job+'/'+m.clip_id));
+  if(!ED_SH.length){list.innerHTML=`<div class="tiny mute">${EDMODE==='tall'?'No Shorts in Review or Approved right now.':'Nothing in Review right now. Make some Shorts first.'}</div>`;return}
+  if(!cs.length){list.innerHTML='<div class="tiny mute">No Short has that in its title.</div>';return}
   list.innerHTML=cs.map(c=>{const k=c.job+'/'+c.id,len=Math.round((c.end??0)-(c.start??0))||Math.round(c.length||0);
     return`<div class="ed-sh"><img loading="lazy" src="/media/${esc(c.job)}/${esc(c.poster)}" alt=""><b title="${esc(c.title)}">${esc(c.title)}</b>
       <span class="mute">${len?mmss(len)+' · ':''}${esc(c.stream_date||'')}</span>
-      <button class="btn${inIt.has(k)?'':' main'}" data-job="${esc(c.job)}" data-id="${esc(c.id)}"${inIt.has(k)?' disabled':''}>${inIt.has(k)?'Already in it':'Add'}</button></div>`}).join('');
+      <button class="btn${inIt.has(k)?'':' main'}" data-job="${esc(c.job)}" data-id="${esc(c.id)}"${inIt.has(k)?' disabled':''}>${open?'Edit':inIt.has(k)?'Already in it':'Add'}</button></div>`}).join('');
+  if(open){list.querySelectorAll('button[data-job]').forEach(b=>b.onclick=()=>{$('edShorts').style.display='none';vpOpen(b.dataset.job,b.dataset.id)});return}
   list.querySelectorAll('button[data-job]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Adding...';
     const r=await api('/api/run',{kind:'coladd',comp:CMP.id,job:b.dataset.job,id:b.dataset.id,after:edAfter().mid}).catch(()=>null);
     if(!r){b.disabled=false;b.textContent='Add';return}lastJobKey='running';
@@ -1624,7 +1614,7 @@ $('edChapCopy').onclick=()=>{navigator.clipboard.writeText($('edChapTxt').value)
 $('cmpPick').onchange=()=>{setCur($('cmpPick').value);edStop(true);$('edAdd').style.display='none';loadComps()};
 $('cmpNew').onclick=newComp;
 $('cmpRen').onclick=()=>{const n=prompt('New name:',CMP.name);if(n)cmpDo('settings',{name:n})};
-$('cmpDel').onclick=()=>{if(confirm(`Delete "${CMP.name}" and its ${CMP.moments.length} parts? (Videos you already exported stay.)`))cmpDo('delete')};
+$('cmpDel').onclick=()=>{if(confirm(EDMODE==='tall'?`Delete the project "${CMP.name}"? The Short itself stays in Review/Approved, and so do videos you already saved or exported.`:`Delete "${CMP.name}" and its ${CMP.moments.length} parts? (Videos you already exported stay.)`))cmpDo('delete')};
 $('cmpGoal').onchange=()=>{const m=+$('cmpGoal').value;if(m>0)cmpDo('settings',{goal:m*60})};
 $('cmpShuffle').onclick=()=>cmpDo('shuffle');$('cmpOldest').onclick=()=>cmpDo('oldest');
 document.querySelectorAll('#cmpTr button').forEach(b=>b.onclick=()=>cmpDo('settings',{transition:b.dataset.v}));
@@ -1633,6 +1623,22 @@ async function cmpExport(premiere){if(!CMP||!CMP.moments.length){toast('Add some
   const r=await api('/api/run',{kind:'compexport',comp:CMP.id,premiere});lastJobKey='running';
   toast(r.queued?'<b>In line:</b> the export starts when the current job finishes.':'<b>Exporting...</b> progress shows on the Make Shorts tab.');poll()}
 $('cmpExport').onclick=()=>cmpExport(false);$('cmpPrem').onclick=()=>cmpExport(true);
+// ---------- Video editor tab: Short projects (compile.py kind "vproject") ----------
+async function vpOpen(job,id){show('vedit');toast('Opening the Short...');
+  let r;try{r=await api('/api/vproj_open',{job,id})}catch(e){return}
+  setCur(r.id);ED.sel=null;ED.T=0;edStop(true);await loadComps();$('toast').style.display='none'}
+function veGo(c){vpOpen(c.job,c.id)}
+function vpFromDraw(){const box=$('vpFrom');if(EDMODE!=='tall'||!CMP){box.innerHTML='';box.style.display='none';return}box.style.display='';
+  if(!CMP.origin){box.innerHTML='<span class="tiny mute">A blank project: use <b>Export</b> when it\'s done (it isn\'t tied to a Short, so it can\'t be saved over one).</span>';return}
+  if(!CMP.origin_ok){box.innerHTML='<span class="tiny mute">The Short this came from isn\'t in Review or Approved any more (approved and uploaded, or rejected). Use <b>Export</b> to get the edited video.</span>';return}
+  box.innerHTML=`<span class="tiny mute">From the Short</span><b>${esc(CMP.origin_title)}</b><span class="chip">${CMP.origin_status==='approved'?'Approved':'Review'}</span>`+
+    (CMP.origin_stream?'<button class="btn sm" id="vpRecut" style="margin-left:auto" title="The full stream is still on your PC: move the Short\'s start or end past its edges, or change its layout. That changes the Short itself; press Edit again afterwards to bring the new version here.">Re-cut from the stream</button>':'');
+  const b=$('vpRecut');if(b)b.onclick=()=>{edStop();openEditor({job:CMP.origin.job,id:CMP.origin.id,title:CMP.origin_title})}}
+async function vpSaveGo(mode){if(!CMP||!CMP.moments.length)return;edStop();
+  if(mode==='over'&&!confirm(`Save over the Short "${CMP.origin_title}"? It's replaced by this edit${CMP.origin_status==='approved'?' and keeps its YouTube slot':''}. The project stays, so you can keep editing.`))return;
+  const r=await api('/api/run',{kind:'vprojsave',comp:CMP.id,mode});lastJobKey='running';
+  toast(r.queued?'<b>In line:</b> saves when the current job finishes.':'<b>Saving the Short...</b>');poll()}
+$('vpSave').onclick=()=>vpSaveGo('over');$('vpCopy').onclick=()=>vpSaveGo('copy');$('vpOpenBtn').onclick=()=>{edStop();edShortsOpen(true)};
 edMediaLoad();
 // keyword search side: Crash words, "+ Add to compilation", "Added (4th)"
 $('kwCrash').onclick=()=>{const w=crashWords||'crash, crashed, wreck, my car, flip, flipped, oh no';const cur=$('kwWords').value.trim();
@@ -1652,102 +1658,6 @@ async function addToComp(m){if(!KW.source_available){toast('The stream for this 
   addingNow[KW.sid+':'+m.i]=true;markAdded();
   try{const r=await api('/api/run',{kind:'compadd',comp:cmpCur,sid:KW.sid,idx:m.i});lastJobKey='running';if(r.queued)toast('<b>In line:</b> added when the current job finishes.');poll()}
   catch(e){delete addingNow[KW.sid+':'+m.i];markAdded()}}
-
-// ---------- video editor tab (edits a Short's own file; shortedit.py renders it) ----------
-let VE=null,VEL=[],veSaving=null;
-const veFmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),x=t-m*60;return m+':'+(x<10?'0':'')+x.toFixed(1)};
-async function veLoadList(){try{VEL=await api('/api/vedit/list')}catch(e){VEL=[]}veDrawList()}
-function veDrawList(){const q=$('veFind').value.trim().toLowerCase(),w=$('veWhich').value;
-  const rows=VEL.filter(c=>(w==='all'||c.status===w)&&(!q||c.title.toLowerCase().includes(q)));
-  $('veCount').textContent=`${rows.length} Short${rows.length===1?'':'s'}`;
-  $('veRows').innerHTML=rows.map(c=>`<button class="ve-row${VE&&VE.job===c.job&&VE.id===c.id?' on':''}" data-k="${esc(c.job)}|${esc(c.id)}"><img src="${esc(c.poster)}" loading="lazy" alt=""><div style="min-width:0"><div class="t">${esc(c.title)}</div>
-    <div class="chips" style="margin-top:4px"><span class="chip">${c.status==='approved'?'Approved':'Review'}</span><span class="chip">${c.length}s</span>${c.copy?'<span class="chip">copy</span>':c.edited?'<span class="chip">edited</span>':''}</div></div></button>`).join('')||'<div class="tiny mute">No Shorts here.</div>';
-  $('veRows').querySelectorAll('.ve-row').forEach(b=>b.onclick=()=>{const[j,i]=b.dataset.k.split('|');veOpen(j,i)})}
-$('veFind').oninput=veDrawList;$('veWhich').onchange=veDrawList;
-function veDirty(){return VE&&JSON.stringify(VE.parts)!==JSON.stringify(VE.orig)}
-async function veOpen(job,id){if(VE&&!(VE.job===job&&VE.id===id)&&veDirty()&&!confirm('Leave this Short? Your edits to it are not saved.'))return;
-  const info=await api(`/api/vedit/info?job=${encodeURIComponent(job)}&id=${encodeURIComponent(id)}`);
-  if(!info.ok){toast(esc(info.error||'Could not open that Short.'));return}
-  veStop();const d=info.duration;
-  VE={job,id,info,parts:[{a:0,b:d,zoom:null,text:''}],sel:0,hist:[],cur:0,box:info.box};VE.orig=JSON.parse(JSON.stringify(VE.parts));
-  $('veEmpty').style.display='none';$('veEd').style.display='';$('veTitle').textContent=info.title;
-  $('veStatus').textContent=info.status==='approved'?'Approved':'Review';$('veStream').style.display=info.stream?'':'none';
-  const v=$('veVid');v.pause();v.poster=info.poster;v.src=info.file;v.currentTime=0;
-  veDrawList();veDraw()}
-function veMap(){let t=0;return VE.parts.map((p,i)=>{const r={p,i,start:t,len:p.b-p.a};t+=r.len;return r})}
-function veTotal(){return VE.parts.reduce((a,p)=>a+p.b-p.a,0)}
-function veNow(){const v=$('veVid'),p=VE.parts[VE.cur]||VE.parts[0];const mp=veMap()[VE.cur]||{start:0};return mp.start+Math.min(Math.max(v.currentTime-p.a,0),p.b-p.a)}
-function veSeekT(T){const mp=veMap();let r=mp[mp.length-1];for(const x of mp)if(T<x.start+x.len-0.001){r=x;break}
-  VE.cur=r.i;$('veVid').currentTime=r.p.a+Math.max(0,Math.min(T-r.start,r.len-0.02));veLook()}
-function vePush(){VE.hist.push(JSON.stringify(VE.parts));if(VE.hist.length>40)VE.hist.shift()}
-function veLook(){if(!VE)return;const v=$('veVid'),p=VE.parts[VE.cur]||{},stage=$('veStage'),box=$('veBox');
-  const z=p.zoom;
-  if(z&&!v.paused){const k=1/z.s;v.style.transform=`scale(${k}) translate(${-z.x*100}%,${-z.y*100}%)`;box.style.display='none'}
-  else{v.style.transform='';const sp=VE.parts[VE.sel];
-    if(sp&&sp.zoom&&VE.sel===VE.cur){box.style.display='block';box.style.left=sp.zoom.x*100+'%';box.style.top=sp.zoom.y*100+'%';box.style.width=sp.zoom.s*100+'%';box.style.height=sp.zoom.s*100+'%'}else box.style.display='none'}
-  const tx=$('veText');if(p.text){tx.style.display='block';tx.style.fontSize=(stage.clientWidth*0.085)+'px';tx.firstChild.textContent=p.text}else tx.style.display='none';
-  const T=veNow(),tot=veTotal();$('veTime').textContent=`${veFmt(T)} / ${veFmt(tot)}`;
-  let ph=$('veTl').querySelector('.ph');if(ph)ph.style.left=(tot?T/tot*100:0)+'%'}
-function veDraw(){if(!VE)return;const tot=veTotal(),tl=$('veTl');
-  tl.innerHTML=veMap().map(r=>`<div class="pt${r.i===VE.sel?' on':''}" data-i="${r.i}" style="width:${r.len/tot*100}%" title="Part ${r.i+1}: ${r.len.toFixed(1)}s${r.p.zoom?' - close-up':''}${r.p.text?' - words':''}">${r.i+1}${r.p.zoom?' &#128269;':''}${r.p.text?' T':''}</div>`).join('')+'<div class="ph"></div>';
-  const p=VE.parts[VE.sel];$('vePartN').textContent=`Part ${VE.sel+1} of ${VE.parts.length}`;$('vePartLen').textContent=`${(p.b-p.a).toFixed(1)}s (from ${veFmt(p.a)} to ${veFmt(p.b)} of the Short)`;
-  $('veZoom').checked=!!p.zoom;$('veWords').value=p.text||'';
-  $('veUndo').disabled=!VE.hist.length;$('veDel').disabled=VE.parts.length<2;
-  const busy=!!veSaving;$('veSaveOver').disabled=busy;$('veSaveCopy').disabled=busy;veLook()}
-$('veTl').onmousedown=e=>{if(!VE)return;const tl=$('veTl'),go=ev=>{const r=tl.getBoundingClientRect();const T=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*veTotal();veSeekT(T);VE.sel=VE.cur;veDraw()};
-  go(e);const mv=ev=>go(ev),up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up)};addEventListener('mousemove',mv);addEventListener('mouseup',up)};
-function veTick(){if(!VE||$('veVid').paused)return;const v=$('veVid'),p=VE.parts[VE.cur];
-  if(p&&v.currentTime>=p.b-0.04){if(VE.cur<VE.parts.length-1){VE.cur++;v.currentTime=VE.parts[VE.cur].a}else{v.pause();VE.cur=VE.parts.length-1;v.currentTime=p.b-0.02;$('vePlay').innerHTML='&#9654; Play'}}
-  veLook();requestAnimationFrame(veTick)}
-function veStop(){const v=$('veVid');v.pause();$('vePlay').innerHTML='&#9654; Play';if(VE)veLook()}
-$('vePlay').onclick=()=>{if(!VE)return;const v=$('veVid');if(!v.paused){veStop();return}
-  if(veNow()>=veTotal()-0.05)veSeekT(0);const p=VE.parts[VE.cur];if(v.currentTime<p.a||v.currentTime>=p.b)v.currentTime=p.a;
-  v.play().then(()=>{$('vePlay').innerHTML='&#10074;&#10074; Pause';requestAnimationFrame(veTick)}).catch(()=>{})};
-$('veVid').onpause=()=>{$('vePlay').innerHTML='&#9654; Play';if(VE){VE.sel=VE.cur;veDraw()}};
-function veSplit(){if(!VE)return;veStop();const v=$('veVid'),i=VE.cur,p=VE.parts[i],t=v.currentTime;
-  if(t-p.a<0.2||p.b-t<0.2){toast('Move the yellow line into the middle of a part first (not right at its edge).');return}
-  vePush();VE.parts.splice(i,1,{...p,b:t},{...p,a:t,zoom:p.zoom?{...p.zoom}:null});VE.cur=VE.sel=i+1;veDraw()}
-$('veSplit').onclick=veSplit;
-function veDelete(){if(!VE)return;if(VE.parts.length<2){toast('This is the only part left. Use Start over to bring the whole Short back.');return}
-  veStop();vePush();VE.parts.splice(VE.sel,1);VE.sel=Math.min(VE.sel,VE.parts.length-1);VE.cur=VE.sel;$('veVid').currentTime=VE.parts[VE.cur].a;veDraw()}
-$('veDel').onclick=veDelete;
-$('veCutA').onclick=()=>{if(!VE)return;veStop();const i=VE.cur,t=$('veVid').currentTime;if(i===0&&t-VE.parts[0].a<0.1)return;
-  vePush();VE.parts=VE.parts.slice(i);VE.parts[0]={...VE.parts[0],a:Math.min(t,VE.parts[0].b-0.2)};VE.cur=VE.sel=0;$('veVid').currentTime=VE.parts[0].a;veDraw()};
-$('veCutB').onclick=()=>{if(!VE)return;veStop();const i=VE.cur,t=$('veVid').currentTime,n=VE.parts.length;if(i===n-1&&VE.parts[i].b-t<0.1)return;
-  vePush();VE.parts=VE.parts.slice(0,i+1);VE.parts[i]={...VE.parts[i],b:Math.max(t,VE.parts[i].a+0.2)};VE.cur=VE.sel=i;veDraw()};
-function veUndo(){if(!VE||!VE.hist.length)return;veStop();VE.parts=JSON.parse(VE.hist.pop());VE.sel=Math.min(VE.sel,VE.parts.length-1);VE.cur=VE.sel;$('veVid').currentTime=VE.parts[VE.cur].a;veDraw()}
-$('veUndo').onclick=veUndo;
-$('veReset').onclick=()=>{if(!VE||!veDirty())return;if(!confirm('Undo every change and start from the Short as it is?'))return;veStop();vePush();VE.parts=JSON.parse(JSON.stringify(VE.orig));VE.sel=VE.cur=0;$('veVid').currentTime=0;veDraw()};
-$('veZoom').onchange=e=>{if(!VE)return;vePush();const p=VE.parts[VE.sel];p.zoom=e.target.checked?{...(VE.lastBox||VE.box)}:null;VE.cur=VE.sel;$('veVid').currentTime=Math.max($('veVid').currentTime,p.a);if($('veVid').currentTime>=p.b)$('veVid').currentTime=p.a;veDraw()};
-$('veWords').onfocus=()=>{if(VE)VE.wordsBefore=JSON.stringify(VE.parts)};
-$('veWords').oninput=e=>{if(!VE)return;const p=VE.parts[VE.sel];if(VE.wordsBefore){VE.hist.push(VE.wordsBefore);VE.wordsBefore=null}p.text=e.target.value;VE.cur=VE.sel;veDraw()};
-$('veBox').onmousedown=e=>{if(!VE)return;e.preventDefault();const p=VE.parts[VE.sel];if(!p||!p.zoom)return;vePush();
-  const st=$('veStage').getBoundingClientRect(),z0={...p.zoom},x0=e.clientX,y0=e.clientY,rs=e.target.tagName==='I';
-  const mv=ev=>{const dx=(ev.clientX-x0)/st.width,dy=(ev.clientY-y0)/st.height,z=p.zoom;
-    if(rs){const s=Math.max(0.15,Math.min(1,z0.s+Math.max(dx,dy)));z.s=s;z.x=Math.min(z0.x,1-s);z.y=Math.min(z0.y,1-s)}
-    else{z.x=Math.max(0,Math.min(1-z.s,z0.x+dx));z.y=Math.max(0,Math.min(1-z.s,z0.y+dy))}
-    for(const k of['x','y','s'])z[k]=Math.round(z[k]*10000)/10000;VE.lastBox={...z};veLook()};
-  const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);veDraw()};addEventListener('mousemove',mv);addEventListener('mouseup',up)};
-addEventListener('keydown',e=>{if(!VE||!$('vedit').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
-  if(e.key===' '){e.preventDefault();$('vePlay').click()}else if(e.key==='s'||e.key==='S')veSplit();else if(e.key==='Delete')veDelete();else if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();veUndo()}});
-$('veStream').onclick=async()=>{if(!VE)return;if(veDirty()&&!confirm('The stream editor starts from the Short as it is now. Your edits here are not saved yet. Open it anyway?'))return;
-  veStop();const c=VEL.find(x=>x.job===VE.job&&x.id===VE.id)||{job:VE.job,id:VE.id,title:VE.info.title};openEditor(c)};
-async function veSave(mode){if(!VE||veSaving)return;veStop();
-  if(mode==='over'&&!veDirty()){toast('Nothing changed yet.');return}
-  if(mode==='over'&&!confirm(VE.info.stream?'Save over this Short? The old version is replaced.':'Save over this Short? The old version is replaced, and its stream is already deleted, so this can\'t be undone.'))return;
-  veSaving={job:VE.job,id:VE.id,mode};veDraw();
-  try{const r=await api('/api/run',{kind:'shortedit',job:VE.job,id:VE.id,mode,parts:VE.parts});lastJobKey='running';
-    toast(r.queued?'<b>In line:</b> saves when the current job finishes.':'Saving your edit...');poll()}
-  catch(e){veSaving=null;veDraw()}}
-$('veSaveOver').onclick=()=>veSave('over');$('veSaveCopy').onclick=()=>veSave('copy');
-async function veSaved(ok){const was=veSaving;veSaving=null;if(!was){veLoadList();return}
-  if(!ok){if(VE)veDraw();return}
-  toast(was.mode==='copy'?'<b>Saved as a new Short.</b> It sits next to the old one.':'<b>Short saved.</b>');
-  await veLoadList();if(typeof loadClips==='function'&&$('review').classList.contains('on'))loadClips();
-  let id=was.id;if(was.mode==='copy'){const re=new RegExp('^'+was.id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'e(\\d+)$');
-    const c=VEL.filter(x=>x.job===was.job&&re.test(x.id)).sort((a,b)=>+b.id.match(re)[1]- +a.id.match(re)[1])[0];if(c)id=c.id}
-  if(VE)VE.orig=VE.parts;await veOpen(was.job,id)}
-function veGo(c){show('vedit');veOpen(c.job,c.id)}
 
 // ---------- review ----------
 // Review > pick many: SEL holds "job|id" keys; REV = cards in page order
@@ -1788,7 +1698,7 @@ async function loadClips(){
       SEL.delete(selKey(c));const k=REV.findIndex(r=>r.el===el);if(k>=0)REV.splice(k,1);selLast=-1;selDraw();poll();
       if(!grid.querySelector('.clip'))grid.innerHTML='<div class="empty" style="grid-column:1/-1">All done. Head to Upload to schedule the approved ones.</div>'};
     el.querySelector('.ok').onclick=()=>send('approved');el.querySelector('.no').onclick=()=>send('rejected');
-    el.querySelector('.ed').onclick=()=>openEditor(c);
+    el.querySelector('.ed').onclick=()=>veGo(c);
     grid.appendChild(el);
   }
   markCols();markEd();
