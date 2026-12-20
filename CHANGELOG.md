@@ -1,5 +1,10 @@
 # What's new
 
+## 1.21.0
+- Pick many Shorts at once on the Review tab: tick the box in the top-left corner of a Short. Shift-click a second box to pick every Short in between.
+- A bar at the top shows how many you picked, with Select all, Select none and Select oldest 50.
+- Approve selected or Reject selected handles them all in one go. It asks once first. Rejected Shorts still go to History, and their video files are deleted like a normal Reject.
+
 ## 1.20.0
 - New layout: Peanut cut-out on gameplay. The game fills the whole Short and Peanut stands in front of it, with no box around him. Pick it on the Layouts tab like the other layouts.
 - Whole Peanut or Head only, how big he is, and where he stands: drag him on the preview.

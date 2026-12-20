@@ -21,7 +21,7 @@ def clips(cfg, status="pending"):
         data = load_json(f)
         for c in data["clips"]:
             if c["status"] == status:
-                out.append(dict(c, job=f.parent.name, **stream_info(data, c)))
+                out.append(dict(c, job=f.parent.name, made=data.get("created") or "", **stream_info(data, c)))
     return out
 
 
@@ -184,24 +184,42 @@ def _old_cleanup_sources(cfg):
 
 
 def decide(cfg, job, cid, status, title=None):
-    job_dir = Path(cfg["paths"]["output_dir"]) / job
-    f = job_dir / "clips.json"
-    data = load_json(f)
-    for c in data["clips"]:
-        if c["id"] != cid:
+    decide_many(cfg, [{"job": job, "id": cid, "title": title}], status, only_pending=False)
+
+
+def decide_many(cfg, items, status, only_pending=True):
+    """Approve or reject many Shorts at once (Review > Select). Each job's clips.json is read and saved once."""
+    by_job = {}
+    for it in items:
+        by_job.setdefault(it["job"], {})[it["id"]] = it.get("title")
+    done = 0
+    for job, ids in by_job.items():
+        job_dir = Path(cfg["paths"]["output_dir"]) / job
+        f = job_dir / "clips.json"
+        if not f.is_file():
             continue
-        c["status"] = status
-        new = (title or "").strip()
-        if new and new != c["title"]:
-            c["description"] = c["description"].replace(c["title"], new, 1)
-            c["title"] = new
-        if status == "rejected":
-            history_add(job_dir, data, c)
-            if cfg["settings"]["delete_rejected"]:
-                delete_files(job_dir, c)
-    save_json(f, data)
+        data = load_json(f)
+        for c in data["clips"]:
+            if c["id"] not in ids or (only_pending and c.get("status") != "pending"):
+                continue
+            _decide_one(cfg, job_dir, data, c, status, ids[c["id"]])
+            done += 1
+        save_json(f, data)
+        prune(job_dir)
     cleanup_sources(cfg)
-    prune(job_dir)
+    return done
+
+
+def _decide_one(cfg, job_dir, data, c, status, title):
+    c["status"] = status
+    new = (title or "").strip()
+    if new and new != c["title"]:
+        c["description"] = c["description"].replace(c["title"], new, 1)
+        c["title"] = new
+    if status == "rejected":
+        history_add(job_dir, data, c)
+        if cfg["settings"]["delete_rejected"]:
+            delete_files(job_dir, c)
 
 
 def after_upload(cfg, json_path, data, clip):

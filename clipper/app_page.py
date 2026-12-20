@@ -46,6 +46,11 @@ pre.log{background:#0b0c0e;border:1px solid var(--line);border-radius:9px;paddin
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
 .clip{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .clip video{width:100%;aspect-ratio:9/16;background:#000;display:block}
+.clip{position:relative}.clip.sel{outline:3px solid #4f8cff;outline-offset:-3px}
+.clip .pick{position:absolute;top:8px;left:8px;z-index:2;width:30px;height:30px;border-radius:8px;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.clip .pick input{width:18px;height:18px;margin:0;padding:0;cursor:pointer;accent-color:#4f8cff}
+.selbar{position:sticky;top:64px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.selbar .btn{padding:8px 12px}.selbar .grow{flex:1}.selbar .btn.danger{border-color:#7a2d2d;color:#ff8f8f}
 .clip .b{padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}
 .clip input{width:100%;font-weight:700;font-size:14px;padding:9px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--panel2);color:#d6d7db}
@@ -337,7 +342,10 @@ select{background:#0f1012;border:1px solid var(--line);color:var(--text);border-
 </section>
 
 <section id="review">
-  <h2>Review</h2><p class="sub">Watch each Short. Click <b>Edit</b> to move the start or end (see the whole stream around it), fix the title, then Approve or Reject.</p>
+  <h2>Review</h2><p class="sub">Watch each Short. Click <b>Edit</b> to move the start or end (see the whole stream around it), fix the title, then Approve or Reject. Tick the box in the corner of a Short to pick many at once (Shift-click picks every Short in between).</p>
+  <div class="selbar" id="selBar" style="display:none"><b id="selN">0 selected</b>
+    <button class="btn" id="selAll">Select all</button><button class="btn" id="selNone">Select none</button><button class="btn" id="selOld">Select oldest 50</button>
+    <span class="grow"></span><button class="btn" id="selOk">Approve selected</button><button class="btn danger" id="selNo">Reject selected</button></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -1579,17 +1587,42 @@ async function addToComp(m){if(!KW.source_available){toast('The stream for this 
   catch(e){delete addingNow[KW.sid+':'+m.i];markAdded()}}
 
 // ---------- review ----------
+// Review > pick many: SEL holds "job|id" keys; REV = cards in page order
+let SEL=new Set(),REV=[],selLast=-1;
+const selKey=c=>c.job+'|'+c.id;
+function selDraw(){const n=SEL.size;$('selBar').style.display=REV.length?'':'none';
+  $('selN').textContent=`${n} selected of ${REV.length}`;$('selNo').textContent=n?`Reject selected (${n})`:'Reject selected';$('selOk').textContent=n?`Approve selected (${n})`:'Approve selected';
+  for(const r of REV){const on=SEL.has(selKey(r.c));r.el.classList.toggle('sel',on);r.el.querySelector('.pick input').checked=on}}
+function selPick(i,on,shift){if(i<0)return;if(shift&&selLast>=0&&selLast<REV.length){const[a,b]=i<selLast?[i,selLast]:[selLast,i];for(let k=a;k<=b;k++){const key=selKey(REV[k].c);on?SEL.add(key):SEL.delete(key)}}
+  else{const key=selKey(REV[i].c);on?SEL.add(key):SEL.delete(key)}selLast=i;selDraw()}
+$('selAll').onclick=()=>{REV.forEach(r=>SEL.add(selKey(r.c)));selDraw()};
+$('selNone').onclick=()=>{SEL.clear();selLast=-1;selDraw()};
+$('selOld').onclick=()=>{const old=REV.map((r,i)=>({r,i})).sort((x,y)=>(x.r.c.made||'').localeCompare(y.r.c.made||'')||x.i-y.i).slice(0,50);
+  SEL.clear();old.forEach(o=>SEL.add(selKey(o.r.c)));selDraw();toast(`Picked the ${old.length} oldest Shorts.`)};
+async function selSend(status){const pick=REV.filter(r=>SEL.has(selKey(r.c)));if(!pick.length){toast('Tick the box on at least one Short first.');return}
+  const n=pick.length,word=n===1?'Short':'Shorts';
+  if(status==='rejected'&&!confirm(`Reject ${n} ${word}?`+(S&&S.settings&&S.settings.delete_rejected?` Their video files get deleted (they stay listed in History). This can't be undone.`:` They move to History.`)))return;
+  if(status==='approved'&&!confirm(`Approve ${n} ${word}? They move to the Approved tab.`))return;
+  const items=pick.map(r=>({job:r.c.job,id:r.c.id,title:r.el.querySelector('input[type=text]').value}));
+  for(const b of ['selOk','selNo'])$(b).disabled=true;toast(`${status==='rejected'?'Rejecting':'Approving'} ${n} ${word}...`);
+  try{const r=await api('/api/decide_many',{items,status});toast(`${status==='rejected'?'Rejected':'Approved'} ${r.done} ${r.done===1?'Short':'Shorts'}.`)}
+  finally{for(const b of ['selOk','selNo'])$(b).disabled=false}
+  SEL.clear();selLast=-1;poll();loadClips()}
+$('selOk').onclick=()=>selSend('approved');$('selNo').onclick=()=>selSend('rejected');
 async function loadClips(){
-  const data=await api('/api/clips');const grid=$('grid');grid.innerHTML='';
-  if(!data.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">Nothing waiting for review.</div>';return}
+  const data=await api('/api/clips');const grid=$('grid');grid.innerHTML='';REV=[];
+  const live=new Set(data.map(selKey));for(const k of [...SEL])if(!live.has(k))SEL.delete(k);selLast=-1;
+  if(!data.length){selDraw();grid.innerHTML='<div class="empty" style="grid-column:1/-1">Nothing waiting for review.</div>';return}
   for(const c of data){
-    const el=document.createElement('div');el.className='clip';
-    el.innerHTML=`<video controls preload="none" poster="/media/${c.job}/${c.poster}" src="/media/${c.job}/${c.file}"></video>
+    const el=document.createElement('div');el.className='clip';REV.push({c,el});
+    el.innerHTML=`<label class="pick" title="Pick this Short (Shift-click picks every Short in between)"><input type="checkbox" aria-label="Pick this Short"></label><video controls preload="none" poster="/media/${c.job}/${c.poster}" src="/media/${c.job}/${c.file}"></video>
       <div class="b"><input type="text" value="${esc(c.title)}">
       <div class="chips"><span class="chip s">score ${c.score}</span><span class="chip">${c.length}s</span>${c.reasons.map(r=>`<span class="chip">${esc(r)}</span>`).join('')}</div>
       ${streamLine(c)}
       <div class="act"><button class="btn ed">&#9986; Edit</button><button class="btn ok">Approve</button><button class="btn no">Reject</button>${colButton(c)}${edButton(c)}<button class="btn tcbtn" style="flex-basis:100%">Title card</button><button class="btn cutbtn" style="flex-basis:100%" data-job="${esc(c.job)}" data-id="${esc(c.id)}">Cut out Peanut</button></div></div>`;
-    const send=async st=>{await api('/api/decide',{job:c.job,id:c.id,status:st,title:el.querySelector('input').value});el.remove();poll();
+    el.querySelector('.pick input').onclick=e=>selPick(REV.findIndex(r=>r.el===el),e.target.checked,e.shiftKey);
+    const send=async st=>{await api('/api/decide',{job:c.job,id:c.id,status:st,title:el.querySelector('input[type=text]').value});el.remove();
+      SEL.delete(selKey(c));const k=REV.findIndex(r=>r.el===el);if(k>=0)REV.splice(k,1);selLast=-1;selDraw();poll();
       if(!grid.querySelector('.clip'))grid.innerHTML='<div class="empty" style="grid-column:1/-1">All done. Head to Upload to schedule the approved ones.</div>'};
     el.querySelector('.ok').onclick=()=>send('approved');el.querySelector('.no').onclick=()=>send('rejected');
     el.querySelector('.ed').onclick=()=>openEditor(c);
@@ -1597,6 +1630,7 @@ async function loadClips(){
   }
   markCols();markEd();
   grid.querySelectorAll('.clip').forEach((el,k)=>{const b=el.querySelector('.tcbtn');if(b)b.onclick=()=>openTitles(data[k])});
+  selDraw();
 }
 
 // ---------- upload ----------

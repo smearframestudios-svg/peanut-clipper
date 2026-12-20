@@ -885,6 +885,11 @@ def make_handler():
             if p == "/api/decide":
                 library.decide(cfg, body["job"], body["id"], body["status"], body.get("title"))
                 return self._send(200, {"ok": True})
+            if p == "/api/decide_many":       # Review > tick boxes > Approve/Reject selected
+                if body.get("status") not in ("approved", "rejected"):
+                    return self._send(400, {"error": "bad status"})
+                n = library.decide_many(cfg, body.get("items") or [], body["status"])
+                return self._send(200, {"ok": True, "done": n})
             if p == "/api/setting":          # one quick setting (e.g. a checkbox), no side effects
                 allowed = {"live_from_start", "live_then_make", "live_in_auto", "make_mode", "long_minutes", "watch_enabled", "watch_folder", "watch_after", "watch_layout", "export_folder", "screenshot_folder",
                            "title_folder"}
